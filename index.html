@@ -4477,7 +4477,144 @@
         if (showAlert) alert('⚠️ Google Sheet से डेटा लोड नहीं हो सका:\n' + (e.message || e));
       }
     };
- 
+
+    // ============================================================================
+    // HOTFIX v9:
+    // 1. Fixes Verify & Photo instant display bug (safe updateBinBadge)
+    // 2. Smooth Debounced Auto-Sync (no UI freeze when clicking multiple Verify)
+    // 3. Auto-compresses photos under 40KB for instant multi-device Sheet sync
+    // 4. Adds "Test Link" button in Cloud Modal & respects saved custom GAS URL
+    // ============================================================================
+
+    const LS_CUSTOM_GAS_URL = 'MBHS_CUSTOM_GAS_URL_V9';
+    let _autoSyncTimer = null;
+
+    // 1. FIX THE CRASH THAT STOPPED INSTANT VERIFY & PHOTO DISPLAY
+    updateBinBadge = function () {
+      const b = document.getElementById('binBadge');
+      if (b) {
+        if (recycleBin.length > 0) {
+          b.innerText = recycleBin.length;
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      }
+      const sb = document.getElementById('settingsBinCount');
+      if (sb) sb.innerText = recycleBin.length;
+    };
+
+    // 2. DEBOUNCED SAVEALL: Instant UI update + clean background cloud sync after 2.5s
+    saveAll = function (syncCloud = true) {
+      localStorage.setItem(LS_DATA, JSON.stringify(inventory));
+      localStorage.setItem(LS_BIN, JSON.stringify(recycleBin));
+      localStorage.setItem(LS_LOGS, JSON.stringify(activityLogs));
+      localStorage.setItem(LS_MASTER, JSON.stringify(masterLists));
+      updateBinBadge();
+      if (syncCloud && document.getElementById('cfgAutoSync')?.checked) {
+        clearTimeout(_autoSyncTimer);
+        _autoSyncTimer = setTimeout(() => { pushToCloud(false); }, 2500);
+      }
+    };
+
+    // 3. KEEP USER'S SAVED GAS URL EVEN AFTER REFRESH + ADD "TEST LINK" BUTTON
+    window.addEventListener('DOMContentLoaded', () => {
+      const customUrl = localStorage.getItem(LS_CUSTOM_GAS_URL);
+      if (customUrl) {
+        const cfg = JSON.parse(localStorage.getItem(LS_CLOUD) || '{}');
+        cfg.gasUrl = customUrl;
+        localStorage.setItem(LS_CLOUD, JSON.stringify(cfg));
+        if (document.getElementById('cfgGasUrl')) document.getElementById('cfgGasUrl').value = customUrl;
+      }
+
+      const gasInput = document.getElementById('cfgGasUrl');
+      if (gasInput && !document.getElementById('testGasUrlBtn')) {
+        const testBtn = document.createElement('button');
+        testBtn.id = 'testGasUrlBtn';
+        testBtn.type = 'button';
+        testBtn.onclick = () => {
+          const u = (document.getElementById('cfgGasUrl')?.value || '').trim();
+          if (!u) return alert('पहले Apps Script URL डालें!');
+          window.open(`${u}?action=ping`, '_blank');
+        };
+        testBtn.className = 'mt-1.5 bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded text-[10px] font-bold';
+        testBtn.innerText = '🧪 Test Sheet Link (नए टैब में जांचें)';
+        gasInput.parentNode.appendChild(testBtn);
+      }
+    });
+
+    const _origSaveCloudV9 = saveCloudSettings;
+    saveCloudSettings = function () {
+      const u = (document.getElementById('cfgGasUrl')?.value || '').trim();
+      if (u) localStorage.setItem(LS_CUSTOM_GAS_URL, u);
+      _origSaveCloudV9();
+    };
+
+    // 4. ENSURE PHOTOS STAY COMPACT (< 32KB) FOR ULTRA-FAST MULTI-PHONE SYNC
+    compressImageUnder50KB = async function (file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.src = ev.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 420;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            let quality = 0.65;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > 42000 && quality > 0.15) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve({ base64: dataUrl, kb: Math.round((dataUrl.length * 0.75) / 1024) });
+          };
+        };
+      });
+    };
+
+    // 5. BUTTON LOADING FEEDBACK + CLEAR ERROR REPORTING ON PUSH & PULL
+    pushToCloud = async function (manual = false) {
+      sanitizeAndRepairInventory(inventory);
+      const cfg = JSON.parse(localStorage.getItem(LS_CLOUD) || '{}');
+      const gasUrl = (document.getElementById('cfgGasUrl')?.value || localStorage.getItem(LS_CUSTOM_GAS_URL) || cfg.gasUrl || HARDCODED_GAS_URL).trim();
+      const dot = document.getElementById('cloudDot');
+      const pushBtn = document.querySelector('#cloudModal button[onclick="pushToCloud(true)"]');
+      if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping absolute top-0.5 right-2';
+      if (manual && pushBtn) { pushBtn.disabled = true; pushBtn.innerText = '⏳ Syncing...'; }
+
+      try {
+        if (gasUrl) {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ updatedAt: new Date().toISOString(), items: inventory, logs: activityLogs })
+          });
+          const text = await res.text();
+          let json = null;
+          try { json = JSON.parse(text); } catch (_) {}
+          if (!res.ok || !json || !json.ok) {
+            throw new Error(json?.msg || 'Apps Script से सही जवाब नहीं मिला। "🧪 Test Sheet Link" दबाकर चेक करें।');
+          }
+          if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-0.5 right-2';
+          if (manual) alert(`✅ सिंक सफल!\n• कुल आइटम्स: ${json.count}\n• Verified: ${json.verifiedCount}\n• फोटोज़ सेव: ${json.photoCount}`);
+        }
+      } catch (e) {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 absolute top-0.5 right-2';
+        if (manual) alert('❌ Push Sync एरर:\n' + (e.message || e) + '\n\nटिप: नीचे "🧪 Test Sheet Link" दबाकर चेक करें कि लिंक Anyone के लिए खुला है या नहीं।');
+      } finally {
+        if (manual && pushBtn) { pushBtn.disabled = false; pushBtn.innerText = '⬆️ Push Sync'; }
+      }
+    };
+
+
+    
   </script>
 </body>
 </html>
