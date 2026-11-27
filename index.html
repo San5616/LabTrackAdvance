@@ -4348,7 +4348,136 @@
     `;
     document.head.appendChild(masterPrintCss);
 
-      
+         // ============================================================================
+    // PATCH: REAL TWO-WAY CLOUD SYNC + GOOGLE DRIVE PHOTO SYNC + HEADER FIT FIX
+    // ============================================================================
+    const FIXED_MASTER_GAS_URL = "https://script.google.com/macros/s/AKfycbxysoG3vYEsNFgEZuyI97UkdIpM81ONwopV5sk85PU2RMT10anBdcv-d7FSfKMgtgT5ZQ/exec";
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Top Header & Bottom Dock Overflow Fix (ताकि 🔒 लॉक बटन और Theme स्क्रीन से बाहर न जाएं)
+      const zSel = document.getElementById('mainZoomSelect');
+      if (zSel) {
+        zSel.className = 'shrink-0 bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300 rounded-lg px-1 py-1 text-[10px] font-bold outline-none max-w-[58px]';
+        Array.from(zSel.options).forEach(opt => {
+          opt.text = Math.round(Number(opt.value) * 100) + '%';
+        });
+      }
+      const headerTopRow = document.querySelector('header > div:first-child');
+      if (headerTopRow) {
+        headerTopRow.classList.add('w-full', 'max-w-full', 'overflow-x-auto', 'no-scrollbar');
+      }
+      const searchWrap = document.getElementById('searchInput')?.parentNode;
+      if (searchWrap) {
+        searchWrap.classList.add('min-w-[95px]');
+      }
+      const proBtn = document.getElementById('proModeToggleBtn');
+      if (proBtn) {
+        proBtn.className = 'shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs cursor-pointer';
+      }
+      const dockRow = document.querySelector('nav > div');
+      if (dockRow) {
+        dockRow.className = 'max-w-6xl mx-auto flex items-center justify-between gap-0.5 overflow-x-auto no-scrollbar text-[9px] sm:text-[10px] font-semibold px-0.5';
+        dockRow.querySelectorAll('button').forEach(b => b.classList.add('shrink-0'));
+      }
+
+      // 2. Allow custom saved URL, fallback to FIXED_MASTER_GAS_URL only if empty
+      const cfg = JSON.parse(localStorage.getItem(LS_CLOUD) || '{}');
+      if (!cfg.gasUrl) {
+        cfg.gasUrl = FIXED_MASTER_GAS_URL;
+        cfg.autoSync = true;
+        localStorage.setItem(LS_CLOUD, JSON.stringify(cfg));
+      }
+      if (document.getElementById('cfgGasUrl')) {
+        document.getElementById('cfgGasUrl').value = cfg.gasUrl;
+      }
+    });
+
+    // 3. REAL PUSH SYNC (बिना no-cors के — असली Success/Error बताएगा और Drive में फोटो सेव करेगा)
+    pushToCloud = async function (manual = false) {
+      sanitizeAndRepairInventory(inventory);
+      const cfg = JSON.parse(localStorage.getItem(LS_CLOUD) || '{}');
+      const gasUrl = (document.getElementById('cfgGasUrl')?.value || cfg.gasUrl || FIXED_MASTER_GAS_URL).trim();
+      const dot = document.getElementById('cloudDot');
+      if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping absolute top-0.5 right-2';
+
+      try {
+        if (cfg.fbUrl) {
+          const authQuery = cfg.fbSecret ? `?auth=${encodeURIComponent(cfg.fbSecret)}` : '';
+          await fetch(`${cfg.fbUrl}/labtrack_v4.json${authQuery}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updatedAt: new Date().toISOString(), inventory, masterLists, recycleBin, activityLogs })
+          });
+        }
+        if (gasUrl) {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ updatedAt: new Date().toISOString(), items: inventory, logs: activityLogs })
+          });
+          const text = await res.text();
+          let json = null;
+          try { json = JSON.parse(text); } catch (_) {}
+          if (!res.ok || !json || !json.ok) {
+            throw new Error(json?.msg || 'Apps Script ने JSON जवाब नहीं दिया (Deployment Access = Anyone व Drive Permission चेक करें)');
+          }
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-0.5 right-2';
+        if (manual) alert(`✅ पूरा डेटा (${inventory.filter(x => x.verified).length} Verified + फोटोज) सफलतापूर्वक Google Sheet और Google Drive पर सेव हो गया!`);
+      } catch (e) {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 absolute top-0.5 right-2';
+        if (manual) alert('❌ Push Sync फेल हो गया:\n' + (e.message || e));
+      }
+    };
+
+    // 4. SMART PULL SYNC (सटीक एरर दिखाएगा और नए मोबाइल में पूरा डेटा + Drive फोटोज तुरंत लोड करेगा)
+    pullFromMasterGoogleSheet = async function (showAlert = false) {
+      const cfg = JSON.parse(localStorage.getItem(LS_CLOUD) || '{}');
+      const url = (document.getElementById('cfgGasUrl')?.value || cfg.gasUrl || FIXED_MASTER_GAS_URL).trim();
+      if (!url) return;
+      const dot = document.getElementById('cloudDot');
+      if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping absolute top-0.5 right-2';
+
+      try {
+        const res = await fetch(`${url}?action=pull&t=${Date.now()}`, { redirect: 'follow' });
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (_) {}
+
+        if (!res.ok || !data || !data.ok) {
+          throw new Error(data?.msg || 'Google Sheet से JSON नहीं मिला (Apps Script में "Who has access: Anyone" चेक करें)');
+        }
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          const remoteItems = data.items;
+          sanitizeAndRepairInventory(remoteItems);
+
+          const remoteVerified = remoteItems.filter(x => x.verified).length;
+          const localVerified = inventory.filter(x => x.verified).length;
+
+          // अगर वर्तमान ब्राउज़र में ज़्यादा Verified आइटम्स हैं और ऑटो-सिंक चल रहा है, तो लोकल डेटा बचाएं
+          if (!showAlert && localVerified > remoteVerified) {
+            await pushToCloud(false);
+          } else {
+            inventory = remoteItems;
+            localStorage.setItem(LS_DATA, JSON.stringify(inventory));
+            renderTable();
+            if (showAlert) {
+              const photoCnt = inventory.filter(x => x.photo).length;
+              alert(`✅ Google Sheet से ${inventory.length} आइटम्स (${remoteVerified} Verified और ${photoCnt} फोटोज) लोड हो गए!`);
+            }
+          }
+        } else if (showAlert) {
+          alert('ℹ️ Google Sheet अभी खाली है। पहले अपने मुख्य मोबाइल (Brave) से ⬆️ Push Sync दबाएं।');
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-0.5 right-2';
+      } catch (e) {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 absolute top-0.5 right-2';
+        if (showAlert) alert('⚠️ Google Sheet से डेटा लोड नहीं हो सका:\n' + (e.message || e));
+      }
+    };
+ 
   </script>
 </body>
 </html>
