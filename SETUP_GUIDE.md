@@ -1,62 +1,24 @@
-# LabTrack Pro — GitHub + Firebase + Cloudinary + Google Sheets Setup Guide
+# LabTrack Pro 3D (Neon Edition v7.0) — Deploy Guide
 **School:** Mano Baijnath +2 High School, Kulharia (Bhojpur, Bihar)
 
-## 📁 Files Included in This Bundle
-1. `index.html` — Main PWA Web Application (Login Gate, Live Sync, Quick Arrange, Gallery, Zero-Blank-Page Color/B&W Print Studio)
-2. `config.js` — Paste your Firebase, Cloudinary & Google Apps Script URLs ONCE here
-3. `data.js` — All 382 Science Lab Catalog Items (Class 11-12 & Class 9-10)
-4. `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg` — PWA Offline App files (Install directly on Android Chrome/Brave)
-5. `Code.gs` — Google Apps Script for Google Sheets Automatic Backup Mirror (with clickable Cloudinary Photo Links + ActivityLogs + Summary)
-6. `firebase-rules.json` — Strict Firebase Realtime Database security rules
+## What Was Fixed in `config.js`
+1. Removed the invalid `const firebaseConfig =` inside `window.LABTRACK_CONFIG = { ... }` and replaced it with the proper `firebase: { ... }` property.
+2. Added your exact Asia-Southeast1 Realtime Database URL:
+   `https://labtrack-pro-advance-default-rtdb.asia-southeast1.firebasedatabase.app`
+3. Preserved your Cloudinary (`lejmuzv4` / `labtrack_Advance`) and Google Apps Script `/exec` URL.
 
----
-
-## Step 1: Firebase Setup (Login + Real-Time Cross-Device Sync)
-1. Open [Firebase Console](https://console.firebase.google.com/) and open/create your project.
-2. **Enable Authentication:**
-   - Go to **Build -> Authentication -> Sign-in method -> Email/Password -> Enable**.
-   - Go to **Users -> Add user** and add your authorized email & password (only accounts created here can log in!).
-3. **Enable Realtime Database:**
-   - Go to **Build -> Realtime Database -> Create Database**.
-   - Open the **Rules** tab and paste the contents of `firebase-rules.json`:
-     ```json
-     {
-       "rules": {
-         ".read": "auth != null",
-         ".write": "auth != null"
-       }
+## Quick Deploy Steps (2 Minutes)
+1. Unzip `LabTrackPro_Neon3D_GitHub_Ready-v2.zip`.
+2. Upload all web files (`index.html`, `styles.css`, `app.js`, `config.js`, `data.js`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg`) to your GitHub repo root (`LabTrackAdvance`).
+3. Verify Firebase Realtime Database Rules (`firebase-rules.json`) are published:
+   ```json
+   {
+     "rules": {
+       ".read": "auth != null",
+       ".write": "auth != null"
      }
-     ```
-   - Click **Publish**.
-4. **Get Web Config:**
-   - Go to **Project Settings (⚙️) -> Your apps -> Web (`</>`)** and copy `apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId`.
-
----
-
-## Step 2: Cloudinary Setup (Free Cloud Photo Storage)
-1. Log in to [Cloudinary](https://cloudinary.com/) (Free Tier).
-2. Copy your **Cloud Name** from the Dashboard.
-3. Go to **Settings (⚙️) -> Upload -> Upload presets -> Add upload preset**:
-   - **Signing Mode:** `Unsigned`
-   - **Preset name:** e.g. `labtrack_unsigned`
-   - **Folder:** `labtrack_pro`
-   - Click **Save**.
-
----
-
-## Step 3: Google Sheets Backup Mirror (`Code.gs`)
-1. Open your Google Sheet -> **Extensions -> Apps Script**.
-2. Delete existing code and paste the complete code from `Code.gs`.
-3. Click **Save**, then **Deploy -> New deployment -> Web app**:
-   - **Execute as:** `Me`
-   - **Who has access:** `Anyone`
-4. Copy the generated `/exec` Web App URL.
-5. Every sync automatically updates 3 tabs: **Inventory** (with clickable `📷 View Photo` Cloudinary link!), **ActivityLogs**, and **Summary**.
-
----
-
-## Step 4: Fill `config.js` & Deploy to GitHub Pages
-1. Open `config.js` and paste your Firebase keys, Cloudinary `cloudName` + `uploadPreset`, and Google Apps Script `gasBackupUrl`.
-2. Upload all files (`index.html`, `config.js`, `data.js`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg`) to your GitHub repository root.
-3. Go to **GitHub Repo -> Settings -> Pages -> Branch: `main` -> Save**.
-4. Open your live GitHub Pages URL on any phone -> Sign in with your Firebase email/password -> Tap **📲 Install** to add LabTrack Pro to your home screen!
+   }
+   ```
+4. Open the GitHub Pages URL on your **first phone** -> Sign in -> Open **Menu (`☰`) -> Cloud Sync -> ⬆️ Push All** once.
+5. Open the exact same GitHub Pages URL on your **second phone** -> You will see the Firebase Login Screen directly (no manual cloud entry needed!) -> Sign in and all 382 items + verified statuses + Cloudinary photos will sync automatically in real time!
+6. Tap **📲 Install** in Chrome/Brave to use it as a full standalone Android app.

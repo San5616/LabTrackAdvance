@@ -1,8 +1,10 @@
-// LabTrack Pro — Service Worker (Offline PWA + Always-Fresh Network Sync)
-const CACHE_NAME = 'labtrack-pro-v6.0';
+// LabTrack Pro Neon 3D — Service Worker v7.0
+const CACHE_NAME = 'labtrack-pro-neon-v7.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
+  './styles.css',
+  './app.js',
   './config.js',
   './data.js',
   './manifest.json',
@@ -28,20 +30,21 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // Never intercept Firebase, Cloudinary, Google Apps Script, or non-GET requests
   if (
     event.request.method !== 'GET' ||
     url.includes('firebaseio.com') ||
+    url.includes('firebasedatabase.app') ||
     url.includes('firebaseapp.com') ||
     url.includes('googleapis.com') ||
     url.includes('cloudinary.com') ||
     url.includes('script.google.com') ||
+    url.includes('remove.bg') ||
     url.includes('qrserver.com')
   ) {
     return;
   }
 
-  // Network-first for app shell so GitHub updates load immediately; fallback to cache offline
+  // Network-first so fresh GitHub Pages updates load immediately, with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {

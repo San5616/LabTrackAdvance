@@ -1,13 +1,13 @@
 {
-  "name": "LabTrack Pro — MBHS Kulharia",
+  "name": "LabTrack Pro 3D — MBHS Kulharia",
   "short_name": "LabTrack Pro",
-  "description": "Science Lab Inventory, Stock Verification, Quick Arrange & Print Register for Mano Baijnath +2 High School, Kulharia",
+  "description": "Neon 3D Science Lab Inventory, Live Cloud Sync, Quick Arrange, Smart Photo Studio & Color Print Register",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#060b19",
+  "theme_color": "#060b19",
   "icons": [
     {
       "src": "./icon-192.png",
