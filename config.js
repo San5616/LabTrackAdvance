@@ -1,9 +1,9 @@
 // =========================================================================
-// LabTrack Pro — Cloud & School Configuration (FIXED & READY TO DEPLOY)
+// LabTrack Pro v8.0 — Cloud & School Configuration (READY TO DEPLOY)
 // Mano Baijnath +2 High School, Kulharia (Bhojpur, Bihar)
 // =========================================================================
 window.LABTRACK_CONFIG = {
-  // 1. Firebase Configuration (Fixed syntax + Asia-Southeast1 Realtime DB URL)
+  // 1. Firebase Configuration (Asia-Southeast1 Realtime DB + Auth)
   firebase: {
     apiKey: "AIzaSyBvhdRILVN6Xu3vilGXgyNI8nxctBS3fH0",
     authDomain: "labtrack-pro-advance.firebaseapp.com",
@@ -21,13 +21,16 @@ window.LABTRACK_CONFIG = {
     uploadPreset: "labtrack_Advance"
   },
 
-  // 3. Google Sheets Automatic Backup Mirror (Apps Script Web App /exec URL)
+  // 3. Google Sheets Automatic Backup Mirror (LabTrack Inventory + Logs + Summary)
   gasBackupUrl: "https://script.google.com/macros/s/AKfycbyN1X9SL8Xzs4pW5jllFUjIFqikl3o0wrA9Yerof94yQeRPgs0or3qQ8VqcJuuZruCNRA/exec",
 
-  // 4. Optional Remove.bg API Key (Free tier = 50 HD cutouts/mo; built-in free BG remover works without key!)
+  // 4. Smart Class Google Sheet Student Reader URL (Optional — paste /exec URL of SmartClass_StudentReader.gs)
+  smartClassStudentsGasUrl: "https://script.google.com/macros/s/AKfycbxA29O-JqDxGSZkQp6xJlAQ2AUPY3wXKeqLmQPQ4pmXZuoKP1WjiebX9kF2qOqzHKPjcw/exec",
+
+  // 5. Optional Remove.bg API Key (Free 50 HD cutouts/mo; built-in free BG remover works without key!)
   removeBgApiKey: "",
 
-  // 5. School & Lab In-charge Defaults
+  // 6. School & Lab In-charge Defaults
   school: {
     name: "Mano Baijnath +2 High School, Kulharia",
     shortName: "Mano Baijnath +2 H.S. Kulharia",
