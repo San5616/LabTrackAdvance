@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#060b19">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>LabTrack Pro 3D | Mano Baijnath +2 High School, Kulharia</title>
+  <title>LabTrack Pro v8.0 | Mano Baijnath +2 High School, Kulharia</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-192.png">
@@ -21,28 +21,28 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-  <!-- Fixed Config & 382 Catalog Items -->
+  <!-- Config & 382 Catalog Items -->
   <script src="./config.js"></script>
   <script src="./data.js"></script>
 
   <script>tailwind.config = { darkMode: 'class' };</script>
   <style id="dynamicPageRule">@page { size: A4 portrait; margin: 8mm 8mm 8mm 15mm; }</style>
 </head>
-<body class="bg-slate-100 dark:bg-[#050a18] text-slate-800 dark:text-slate-100 h-[100dvh] flex flex-col overflow-hidden dark-ambient">
+<body class="text-slate-800 dark:text-slate-100 h-[100dvh] flex flex-col overflow-hidden dark-ambient">
 
   <!-- ================= DEDICATED PRINT ENGINE MOUNT ================= -->
   <div id="dedicatedPrintMount"></div>
 
-  <!-- ================= 1. FULL-SCREEN FIREBASE SECURE LOGIN GATE ================= -->
+  <!-- ================= 1. FIREBASE SECURE LOGIN GATE ================= -->
   <div id="loginGate" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#040814] via-[#0b1533] to-[#050a18] flex items-center justify-center p-4 overflow-y-auto no-print">
     <div class="w-full max-w-md glass-panel rounded-3xl shadow-2xl overflow-hidden my-auto border border-cyan-400/30">
-      <div class="bg-slate-950/80 px-6 py-5 text-center border-b border-cyan-500/25">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-emerald-400 p-[2px] shadow-lg glow-cyan mb-2.5">
+      <div class="bg-slate-950/85 px-6 py-5 text-center border-b border-cyan-500/25">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-500 p-[2px] shadow-lg glow-cyan mb-2.5">
           <div class="w-full h-full rounded-2xl bg-slate-950 flex items-center justify-center">
             <i class="fa-solid fa-atom text-cyan-400 text-2xl"></i>
           </div>
         </div>
-        <h1 class="font-cyber text-white font-extrabold text-lg tracking-wider">LABTRACK <span class="text-cyan-400">PRO</span></h1>
+        <h1 class="font-cyber text-white font-extrabold text-lg tracking-wider">LABTRACK <span class="text-cyan-400">v8.0</span></h1>
         <p class="text-indigo-200/80 text-[11px] font-medium mt-0.5">Mano Baijnath +2 High School, Kulharia (Bhojpur)</p>
         <div id="authModeBadge" class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
           <i class="fa-solid fa-shield-halved"></i> Initializing Cloud Security...
@@ -92,13 +92,13 @@
         </form>
 
         <p class="text-[10px] text-center text-slate-400 pt-1">
-          🔒 Firebase Auth + Realtime Sync + Cloudinary Photos Enabled
+          🔒 Firebase Auth + Shared School Sync + Cloudinary Photos
         </p>
       </div>
     </div>
   </div>
 
-  <!-- ================= 2. BIOMETRIC & 4-DIGIT NEON PIN APP LOCK OVERLAY ================= -->
+  <!-- ================= 2. BIOMETRIC & 4-DIGIT APP LOCK OVERLAY ================= -->
   <div id="appLockOverlay" class="fixed inset-0 z-[95] hidden bg-[#040814]/95 backdrop-blur-xl flex items-center justify-center p-4 no-print">
     <div class="w-full max-w-xs text-center space-y-5">
       <div>
@@ -109,7 +109,6 @@
         <p id="lockUserLabel" class="text-[11px] text-cyan-300/80 mt-0.5">Verify Fingerprint or Enter 4-Digit PIN</p>
       </div>
 
-      <!-- 4 PIN Dots -->
       <div class="flex justify-center gap-3.5" id="pinDotsRow">
         <span class="w-3.5 h-3.5 rounded-full border-2 border-cyan-400/70 transition-all"></span>
         <span class="w-3.5 h-3.5 rounded-full border-2 border-cyan-400/70 transition-all"></span>
@@ -118,7 +117,6 @@
       </div>
       <div id="appLockError" class="text-xs text-rose-400 font-bold min-h-[16px]"></div>
 
-      <!-- Tactile Neon Keypad -->
       <div class="grid grid-cols-3 gap-2.5">
         <button onclick="pressLockKey('1')" class="pin-key">1</button>
         <button onclick="pressLockKey('2')" class="pin-key">2</button>
@@ -141,8 +139,7 @@
   <!-- ================= 3. NEON GLASS SLIDE-OUT SIDE DRAWER (☰ Top-Left) ================= -->
   <div id="sideDrawer" class="fixed inset-0 z-[70] hidden no-print">
     <div id="sideDrawerBackdrop" onclick="closeSideDrawer()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs"></div>
-    <aside id="sideDrawerPanel" class="relative w-72 max-w-[84vw] h-full glass-panel border-r border-cyan-400/30 flex flex-col overflow-hidden shadow-2xl">
-      <!-- Profile & Live Status Header -->
+    <aside id="sideDrawerPanel" class="relative w-72 max-w-[85vw] h-full glass-panel border-r border-cyan-400/30 flex flex-col overflow-hidden shadow-2xl">
       <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-4 border-b border-cyan-500/25 shrink-0">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -150,7 +147,7 @@
               <i class="fa-solid fa-atom text-white text-base"></i>
             </div>
             <div>
-              <div class="font-cyber text-white text-xs font-extrabold tracking-wider">LABTRACK <span class="text-cyan-400">3D</span></div>
+              <div class="font-cyber text-white text-xs font-extrabold tracking-wider">LABTRACK <span class="text-cyan-400">v8.0</span></div>
               <div class="text-[9.5px] text-indigo-200/80">MBHS Kulharia • Bhojpur</div>
             </div>
           </div>
@@ -168,32 +165,47 @@
         </div>
       </div>
 
-      <!-- Drawer Navigation Items -->
-      <div class="flex-1 overflow-y-auto p-3 space-y-1 text-xs font-semibold">
-        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-1 pb-0.5 font-bold">Core Workspace</div>
+      <!-- Direct + Add Equipment CTA at Top of Drawer -->
+      <div class="p-3 pb-1 shrink-0 role-edit-only">
+        <button onclick="closeSideDrawer();openItemModal();" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white font-extrabold text-xs shadow-lg glow-cyan flex items-center justify-center gap-2 active:scale-95 transition">
+          <i class="fa-solid fa-circle-plus"></i> Add New Equipment / Box
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 pt-1.5 space-y-1 text-xs font-semibold">
+        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-1 pb-0.5 font-bold">Views & Explorer</div>
         <button onclick="closeSideDrawer();switchMainView('table');" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
           <i class="fa-solid fa-table-list text-cyan-500 w-4"></i> Compact Table View
         </button>
         <button onclick="closeSideDrawer();switchMainView('cards');" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
-          <i class="fa-solid fa-grip text-indigo-400 w-4"></i> Pro Cards View
+          <i class="fa-solid fa-grip text-indigo-400 w-4"></i> Pro Cards View (Timestamp)
         </button>
         <button onclick="closeSideDrawer();switchMainView('3d');" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
-          <i class="fa-solid fa-layer-group text-purple-400 w-4"></i> 3D Swipe Card Deck
+          <i class="fa-solid fa-layer-group text-purple-400 w-4"></i> True 3D Coverflow & Flip
         </button>
+        <button onclick="closeSideDrawer();switchMainView('racks');" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
+          <i class="fa-solid fa-boxes-stacked text-emerald-400 w-4"></i> Rack / Godrej Explorer
+        </button>
+
+        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-2.5 pb-0.5 font-bold">Operations & Directories</div>
         <button onclick="closeSideDrawer();openQuickArrangeModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-edit-only">
           <i class="fa-solid fa-bolt text-orange-400 w-4"></i> Quick Arrange (Unpacked)
+        </button>
+        <button onclick="closeSideDrawer();openDirectoryModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-amber-400 w-4"></i> Students & Teachers Sync</span>
+          <span id="drawerStuCount" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-bold">0</span>
         </button>
         <button onclick="closeSideDrawer();openGalleryModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
           <i class="fa-solid fa-images text-teal-400 w-4"></i> Visual Photo Gallery
         </button>
         <button onclick="closeSideDrawer();openPrintCustomizer();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
-          <i class="fa-solid fa-print text-amber-400 w-4"></i> Color & Photo Print Studio
+          <i class="fa-solid fa-print text-amber-400 w-4"></i> Print Studio & Dues Sheet
         </button>
         <button onclick="closeSideDrawer();openBulkTransferModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-edit-only">
-          <i class="fa-solid fa-truck-fast text-sky-400 w-4"></i> Shift Godrej / Lab Transfer
+          <i class="fa-solid fa-truck-fast text-sky-400 w-4"></i> Bulk Shift / Rack Transfer
         </button>
 
-        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-3 pb-0.5 font-bold">Security, Team & Cloud</div>
+        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-2.5 pb-0.5 font-bold">Security, Cloud & System</div>
         <button onclick="closeSideDrawer();openAppLockSettings();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
           <span class="flex items-center gap-2.5"><i class="fa-solid fa-fingerprint text-cyan-400 w-4"></i> App Lock & Fingerprint</span>
           <span id="drawerLockState" class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-bold">ON</span>
@@ -204,14 +216,12 @@
         <button onclick="closeSideDrawer();openCloudModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-admin-only">
           <i class="fa-solid fa-cloud-bolt text-sky-400 w-4"></i> Cloud Sync & Health Check
         </button>
-        <button onclick="closeSideDrawer();toggleSafeMode();" id="drawerSafeBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-admin-only">
+        <button onclick="closeSideDrawer();toggleSafeMode();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-admin-only">
           <span class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved text-emerald-400 w-4"></i> Private Safe Mode</span>
           <span id="safeModeLabel" class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-bold">ON</span>
         </button>
-
-        <div class="text-[9.5px] uppercase tracking-wider text-slate-400 px-2 pt-3 pb-0.5 font-bold">System & Backup</div>
         <button onclick="closeSideDrawer();openSettingsModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition">
-          <i class="fa-solid fa-sliders text-indigo-400 w-4"></i> Backup Hub, Columns & Logs
+          <i class="fa-solid fa-sliders text-indigo-400 w-4"></i> Settings, Rename & Logs
         </button>
         <button onclick="closeSideDrawer();openRecycleModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-500/15 dark:hover:bg-cyan-500/15 transition role-admin-only">
           <span class="flex items-center gap-2.5"><i class="fa-solid fa-trash-can text-rose-400 w-4"></i> Recycle Bin</span>
@@ -223,7 +233,6 @@
         </button>
       </div>
 
-      <!-- Bottom Lock & Logout Controls -->
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 shrink-0">
         <button onclick="closeSideDrawer();lockAppNow();" class="py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-cyan-500/20 text-xs font-bold flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-lock text-cyan-500"></i> Lock Now
@@ -240,7 +249,7 @@
 
     <!-- SLEEK NEON TOP HEADER -->
     <header class="glass-panel border-b px-2.5 pt-1.5 pb-1.5 z-30 shrink-0">
-      <!-- Row 1: Hamburger + Search + 3-Way View Switcher + Dashboard Toggle + Sync + Install -->
+      <!-- Row 1: Hamburger + Search (with Smart Autofill) + 4-Way View Switcher + Dash Toggle + Sync + Install -->
       <div class="flex items-center gap-1.5 mb-1.5">
         <button onclick="openSideDrawer()" title="Menu" class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-cyan-500/15 border border-slate-700 dark:border-cyan-400/40 text-white dark:text-cyan-300 flex items-center justify-center shrink-0 glow-cyan">
           <i class="fa-solid fa-bars text-xs"></i>
@@ -248,22 +257,24 @@
 
         <div class="relative flex-1 min-w-0">
           <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-[11px]"></i>
-          <input type="text" id="searchInput" oninput="renderActiveView()" placeholder="Search: Name, #Sr, Godrej, Exp..." class="w-full pl-7 pr-6 py-1.5 bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-cyan-500/25 rounded-xl text-xs focus:ring-1 focus:ring-cyan-400 outline-none">
-          <button onclick="document.getElementById('searchInput').value='';renderActiveView();" class="absolute right-2 top-1.5 text-slate-400 hover:text-cyan-400 text-xs"><i class="fa-solid fa-xmark"></i></button>
+          <input type="text" id="searchInput" oninput="onMainSearchInput()" onfocus="onMainSearchInput()" onblur="setTimeout(()=>hideAutofill('mainSearchAutofill'), 180)" placeholder="Search: Name, #Sr, Godrej..." autocomplete="off" class="w-full pl-7 pr-6 py-1.5 bg-white/90 dark:bg-slate-900/90 border border-slate-300 dark:border-cyan-500/30 rounded-xl text-xs focus:ring-1 focus:ring-cyan-400 outline-none">
+          <button onclick="document.getElementById('searchInput').value='';hideAutofill('mainSearchAutofill');renderActiveView();" class="absolute right-2 top-1.5 text-slate-400 hover:text-cyan-400 text-xs"><i class="fa-solid fa-xmark"></i></button>
+          <div id="mainSearchAutofill" class="autofill-dropdown hidden"></div>
         </div>
 
-        <!-- 3-WAY VIEW SWITCHER (Table | Cards | 3D Deck) -->
-        <div class="flex bg-slate-200 dark:bg-slate-900 p-0.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 shrink-0 text-[10px] font-bold">
-          <button id="vBtn_table" onclick="switchMainView('table')" class="px-2 py-1 rounded-lg bg-indigo-600 text-white" title="Table View"><i class="fa-solid fa-table"></i></button>
-          <button id="vBtn_cards" onclick="switchMainView('cards')" class="px-2 py-1 rounded-lg text-slate-500 dark:text-slate-400" title="Pro Cards"><i class="fa-solid fa-grip"></i></button>
-          <button id="vBtn_3d" onclick="switchMainView('3d')" class="px-2 py-1 rounded-lg text-slate-500 dark:text-slate-400" title="3D Swipe Deck">3D</button>
+        <!-- 4-WAY VIEW SWITCHER (Table | Cards | 3D | Racks) -->
+        <div class="flex bg-slate-200/90 dark:bg-slate-900 p-0.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 shrink-0 text-[10px] font-bold">
+          <button id="vBtn_table" onclick="switchMainView('table')" class="px-1.5 py-1 rounded-lg bg-indigo-600 text-white" title="Table View"><i class="fa-solid fa-table"></i></button>
+          <button id="vBtn_cards" onclick="switchMainView('cards')" class="px-1.5 py-1 rounded-lg text-slate-500 dark:text-slate-400" title="Pro Cards"><i class="fa-solid fa-grip"></i></button>
+          <button id="vBtn_3d" onclick="switchMainView('3d')" class="px-1.5 py-1 rounded-lg text-slate-500 dark:text-slate-400" title="True 3D Coverflow">3D</button>
+          <button id="vBtn_racks" onclick="switchMainView('racks')" class="px-1.5 py-1 rounded-lg text-slate-500 dark:text-slate-400" title="Rack / Godrej Explorer"><i class="fa-solid fa-boxes-stacked"></i></button>
         </div>
 
-        <button onclick="toggleNeonDashboard()" id="dashToggleBtn" title="Toggle Neon Dashboard" class="w-7 h-7 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-600 dark:text-cyan-300 flex items-center justify-center shrink-0 text-xs">
+        <button onclick="toggleNeonDashboard()" id="dashToggleBtn" title="Toggle Dashboard Strip" class="w-7 h-7 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-600 dark:text-cyan-300 flex items-center justify-center shrink-0 text-xs">
           <i class="fa-solid fa-chart-pie"></i>
         </button>
 
-        <button onclick="pushToCloud(true)" id="topSyncBtn" title="Live Cloud Sync" class="shrink-0 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-cyan-500/25 px-2 py-1.5 rounded-xl text-[10px] font-bold flex items-center gap-1">
+        <button onclick="pushToCloud(true)" id="topSyncBtn" title="Live Cloud Sync" class="shrink-0 bg-white/90 dark:bg-slate-900 border border-slate-300 dark:border-cyan-500/25 px-2 py-1.5 rounded-xl text-[10px] font-bold flex items-center gap-1">
           <span id="topSyncDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span class="hidden sm:inline">Sync</span>
         </button>
@@ -273,9 +284,8 @@
         </button>
       </div>
 
-      <!-- COLLAPSIBLE DIGITAL NEON DASHBOARD STRIP -->
+      <!-- COLLAPSIBLE DIGITAL NEON DASHBOARD STRIP (Auto-folds smoothly on scroll!) -->
       <div id="neonDashboardStrip" class="mb-1.5 p-2 rounded-2xl bg-gradient-to-r from-slate-900 via-[#0d1b3e] to-slate-900 border border-cyan-500/30 text-white flex items-center gap-2.5 overflow-x-auto no-scrollbar shadow-inner">
-        <!-- Circular SVG Progress Ring -->
         <div onclick="setQuickView('VERIFIED')" class="flex items-center gap-2 shrink-0 cursor-pointer pr-2 border-r border-white/10">
           <div class="relative w-11 h-11 flex items-center justify-center">
             <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
@@ -296,7 +306,6 @@
           </div>
         </div>
 
-        <!-- Glowing Subject Mini-Cards (PHY / Chem / Bio) -->
         <button onclick="quickFilterSubject('Physics')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/35 hover:bg-cyan-500/25 shrink-0 text-left transition">
           <i class="fa-solid fa-atom text-cyan-300 text-sm"></i>
           <div class="leading-tight">
@@ -324,51 +333,51 @@
         <button onclick="quickFilterSubject('ALL')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[9.5px] font-bold text-slate-200 shrink-0">Reset</button>
       </div>
 
-      <!-- Row 2: Single-Line Horizontal Filter Slider -->
+      <!-- Row 2: Single-Line Horizontal Filter Slider + Quick Bulk Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-[11px]">
         <button onclick="setQuickView('ALL')" data-view="ALL" class="qview-btn shrink-0 bg-cyan-600 text-white px-2.5 py-0.5 rounded-full font-bold">All (<span id="stTotal">0</span>)</button>
         <button onclick="setQuickView('UNVERIFIED')" data-view="UNVERIFIED" class="qview-btn shrink-0 bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-bold">📦 बाकी (<span id="stUnverified">0</span>)</button>
         <button onclick="setQuickView('VERIFIED')" data-view="VERIFIED" class="qview-btn shrink-0 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-bold">✅ स्टॉक (<span id="stVerified">0</span>)</button>
         <button onclick="setQuickView('UNPACKED')" data-view="UNPACKED" class="qview-btn shrink-0 bg-orange-500/20 text-orange-700 dark:text-orange-300 border border-orange-400/30 px-2.5 py-0.5 rounded-full font-bold">⚡ Unpacked (<span id="stUnpacked">0</span>)</button>
 
-        <select id="fltClass" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
+        <select id="fltClass" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
           <option value="ALL">📘 सभी क्लास</option>
           <option value="11-12">Class 11-12</option>
           <option value="9-10">Class 9-10</option>
           <option value="Extra">Extra Stock</option>
         </select>
 
-        <select id="fltSubject" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
+        <select id="fltSubject" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
           <option value="ALL">⚡ सभी विषय</option>
           <option value="Physics">PHY (Physics)</option>
           <option value="Chemistry">Chem (Chemistry)</option>
           <option value="Biology">Bio (Biology)</option>
         </select>
 
+        <select id="fltGodrej" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-cyan-50 dark:bg-slate-900 border border-cyan-400/50 rounded-full text-[11px] font-semibold text-cyan-800 dark:text-cyan-300 outline-none">
+          <option value="ALL">🗄️ Godrej/Tables</option>
+        </select>
+
+        <select id="fltLab" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
+          <option value="ALL">🚪 Labs</option>
+        </select>
+
         <select id="fltExperiment" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-700 rounded-full text-[11px] font-semibold text-indigo-800 dark:text-cyan-300 outline-none">
           <option value="ALL">🧪 Experiments</option>
         </select>
 
-        <select id="fltCategory" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
+        <select id="fltCategory" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
           <option value="ALL">🗂️ Categories</option>
         </select>
 
-        <select id="fltLab" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
-          <option value="ALL">🚪 Labs</option>
-        </select>
-
-        <select id="fltGodrej" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold outline-none">
-          <option value="ALL">🗄️ Godrej</option>
-        </select>
-
-        <select id="fltSort" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold text-indigo-700 dark:text-cyan-300 outline-none">
+        <select id="fltSort" onchange="renderActiveView()" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[11px] font-semibold text-indigo-700 dark:text-cyan-300 outline-none">
           <option value="sr_asc">🔢 Serial No</option>
           <option value="name_asc">🔤 Name A-Z</option>
           <option value="name_desc">🔤 Name Z-A</option>
           <option value="qty_desc">📊 Highest Qty</option>
         </select>
 
-        <select id="mainZoomSelect" onchange="applyMainTableZoom(this.value)" class="shrink-0 py-0.5 px-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[10px] font-bold outline-none">
+        <select id="mainZoomSelect" onchange="applyMainTableZoom(this.value)" class="shrink-0 py-0.5 px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full text-[10px] font-bold outline-none">
           <option value="1">🔍 100%</option>
           <option value="0.88">🔍 88%</option>
           <option value="0.76">🔍 76%</option>
@@ -376,15 +385,31 @@
           <option value="1.12">🔍 112%</option>
         </select>
 
+        <button onclick="setQuickView('ISSUED')" data-view="ISSUED" class="qview-btn shrink-0 bg-sky-500/20 text-sky-700 dark:text-sky-300 px-2.5 py-0.5 rounded-full font-bold">🤝 Issued (<span id="stIssued">0</span>)</button>
         <button onclick="setQuickView('PHOTO')" data-view="PHOTO" class="qview-btn shrink-0 bg-teal-500/20 text-teal-700 dark:text-teal-300 px-2.5 py-0.5 rounded-full font-semibold">📷 Photos (<span id="stPhotos">0</span>)</button>
-        <button onclick="setQuickView('ISSUED')" data-view="ISSUED" class="qview-btn shrink-0 bg-sky-500/20 text-sky-700 dark:text-sky-300 px-2.5 py-0.5 rounded-full font-semibold">🤝 Issued (<span id="stIssued">0</span>)</button>
         <button onclick="setQuickView('DAMAGED')" data-view="DAMAGED" class="qview-btn shrink-0 bg-rose-500/20 text-rose-700 dark:text-rose-300 px-2.5 py-0.5 rounded-full font-semibold">⚠️ Damaged (<span id="stDamaged">0</span>)</button>
         <button id="privQuickBtn" onclick="setQuickView('PRIVATE')" data-view="PRIVATE" class="hidden qview-btn shrink-0 bg-purple-500/20 text-purple-700 dark:text-purple-300 px-2.5 py-0.5 rounded-full font-bold">🔒 Private (<span id="stPrivate">0</span>)</button>
       </div>
     </header>
 
-    <!-- MAIN CONTENT STAGE (3-WAY VIEWS: TABLE / PRO CARDS / 3D SWIPE DECK) -->
-    <main id="mainTableScroll" class="flex-1 overflow-auto pb-24 transition-all">
+    <!-- MAIN CONTENT STAGE (4-WAY VIEWS: TABLE / PRO CARDS / TRUE 3D COVERFLOW / RACK EXPLORER) -->
+    <main id="mainTableScroll" onscroll="handleMainScrollCollapse()" class="flex-1 overflow-auto pb-24 transition-all">
+
+      <!-- QUICK FILTERED ACTION BAR (Shown above Table & Cards for Instant Select All / Bulk Shift!) -->
+      <div id="filteredActionBar" class="px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] bg-white/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
+        <div class="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+          <span>Showing <strong id="filteredCountLabel" class="text-indigo-600 dark:text-cyan-400">0</strong> items</span>
+          <button onclick="clearAllMainFilters()" id="btnClearFilters" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold">✕ Reset Filters</button>
+        </div>
+        <div class="flex items-center gap-1.5 role-edit-only">
+          <button onclick="selectAllFilteredItems()" class="px-2.5 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-700 dark:text-cyan-300 font-bold text-[10px]">
+            ☑️ Select All Filtered
+          </button>
+          <button onclick="openBulkTransferModal('FILTERED')" class="px-2.5 py-1 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] shadow">
+            🚚 Bulk Shift Filtered
+          </button>
+        </div>
+      </div>
 
       <!-- VIEW 1: COMPACT TABLE VIEW -->
       <div id="viewTable" class="w-full">
@@ -398,38 +423,69 @@
                 <th class="py-2 px-2 min-w-[140px]">Item, Subj & Exp</th>
                 <th class="py-2 px-1 w-12 text-center col-cond">Qty</th>
                 <th class="py-2 px-2 min-w-[165px] col-loc">Location (Lab ➔ Godrej ➔ Shelf)</th>
-                <th class="py-2 px-1.5 min-w-[100px] col-rem">Remarks/Issue</th>
+                <th class="py-2 px-1.5 min-w-[105px] col-rem">Remarks/Issue</th>
                 <th class="py-2 px-1.5 w-14 text-right col-price">Amt</th>
                 <th class="py-2 px-1 w-12 text-center">Edit</th>
               </tr>
             </thead>
-            <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800/80 text-[11px] bg-white/80 dark:bg-transparent"></tbody>
+            <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-800/80 text-[11px] bg-white/85 dark:bg-transparent"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- VIEW 2: PRO CARDS GRID VIEW -->
+      <!-- VIEW 2: PRO CARDS GRID VIEW (Rich Subject Coding + Verify Timestamp!) -->
       <div id="viewCards" class="hidden p-2.5 sm:p-4">
         <div id="cardsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- VIEW 3: 3D INTERACTIVE SWIPE CARD DECK -->
-      <div id="view3D" class="hidden h-full flex flex-col items-center justify-center p-3 sm:p-5">
-        <div class="w-full max-w-sm flex items-center justify-between mb-2 text-xs font-bold">
-          <span id="deckCounterPill" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-700 dark:text-cyan-300 font-mono">0 / 0</span>
-          <span class="text-[10.5px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-hand-pointer text-cyan-400 mr-1"></i>Swipe Left / Right</span>
+      <!-- VIEW 3: TRUE 3D COVERFLOW + VERTICAL FLIP + 180° TAP-TO-FLIP + SCRUBBER -->
+      <div id="view3D" class="hidden min-h-full flex flex-col items-center justify-center p-2.5 sm:p-4 overflow-x-hidden">
+        <!-- Top 3D Control Pill Bar -->
+        <div class="w-full max-w-md flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-bold">
+          <span id="deckCounterPill" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-700 dark:text-cyan-300 font-cyber text-[11px]">0 / 0</span>
+          <div class="flex bg-slate-200 dark:bg-slate-900 p-0.5 rounded-xl border border-slate-300 dark:border-cyan-500/30 text-[10px]">
+            <button id="cfModeHorizBtn" onclick="set3DMode('horizontal')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">↔️ Coverflow</button>
+            <button id="cfModeVertBtn" onclick="set3DMode('vertical')" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400">↕️ Vertical Flip</button>
+          </div>
+          <button onclick="flipActive3DCard()" class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-700 dark:text-purple-300 text-[10px] font-bold">🔄 180° Flip</button>
         </div>
 
-        <div id="deckStage" class="deck-stage relative w-full max-w-sm h-[420px] sm:h-[440px]"></div>
+        <!-- True 3D Coverflow Stage (Left + Center + Right Visible Simultaneously!) -->
+        <div id="coverflowStage" class="coverflow-stage"></div>
 
-        <div class="w-full max-w-sm flex items-center justify-between gap-3 mt-4">
-          <button onclick="swipeDeck(-1)" class="flex-1 py-2.5 rounded-2xl glass-panel hover:border-cyan-400 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
-            <i class="fa-solid fa-chevron-left text-cyan-400"></i> Prev Card
-          </button>
-          <button onclick="swipeDeck(1)" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-xs shadow-lg glow-cyan flex items-center justify-center gap-1.5 active:scale-95 transition">
-            Next Card <i class="fa-solid fa-chevron-right"></i>
+        <!-- Quick Scrubber Slider + Prev/Next -->
+        <div class="w-full max-w-md mt-2 space-y-2">
+          <div class="glass-panel rounded-2xl px-3 py-2 flex items-center gap-2.5">
+            <span class="text-[10px] font-bold text-slate-500 dark:text-cyan-300 shrink-0">Slide</span>
+            <input type="range" id="deckScrubber" min="0" max="0" value="0" oninput="jumpToDeckIndex(Number(this.value))" class="flex-1 accent-cyan-500 cursor-pointer">
+            <span id="deckScrubberLabel" class="text-[10px] font-mono font-bold text-indigo-600 dark:text-cyan-300 shrink-0">#1</span>
+          </div>
+          <div class="flex items-center justify-between gap-2.5">
+            <button onclick="swipeDeck(-1)" class="flex-1 py-2.5 rounded-2xl glass-panel hover:border-cyan-400 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i class="fa-solid fa-chevron-left text-cyan-500"></i> Prev
+            </button>
+            <button onclick="flipActive3DCard()" class="px-4 py-2.5 rounded-2xl bg-purple-600/20 border border-purple-400/50 text-purple-700 dark:text-purple-300 font-bold text-xs active:scale-95 transition">
+              🔄 Details
+            </button>
+            <button onclick="swipeDeck(1)" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-xs shadow-lg glow-cyan flex items-center justify-center gap-1.5 active:scale-95 transition">
+              Next <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: RACK / GODREJ VISUAL EXPLORER (BoxTrack Pro Style!) -->
+      <div id="viewRacks" class="hidden p-2.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 glass-panel p-3 rounded-2xl">
+          <div>
+            <h2 class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-boxes-stacked text-emerald-500"></i> Godrej, Table & Rack Explorer</h2>
+            <p class="text-[10.5px] text-slate-500 dark:text-slate-400">Kisi bhi Godrej/Table par tap karke uske items kholein, Rename karein, ya poora stock ek saath Shift karein।</p>
+          </div>
+          <button onclick="openBulkTransferModal('BY_GODREJ')" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white font-bold text-xs shadow role-edit-only">
+            <i class="fa-solid fa-truck-fast mr-1"></i> Shift Whole Rack
           </button>
         </div>
+        <div id="racksExplorerContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </main>
 
@@ -445,7 +501,7 @@
         <div class="flex flex-wrap items-center gap-1">
           <button onclick="bulkVerifyItems(true)" class="bg-emerald-600 px-2 py-1 rounded-lg font-bold text-[11px] role-edit-only">Verify</button>
           <button onclick="bulkVerifyItems(false)" class="bg-amber-600 px-2 py-1 rounded-lg font-semibold text-[11px] role-edit-only">Unverify</button>
-          <button onclick="openBulkTransferModal()" class="bg-cyan-600 px-2 py-1 rounded-lg font-bold text-[11px] role-edit-only">Shift</button>
+          <button onclick="openBulkTransferModal('CHECKED')" class="bg-cyan-600 px-2 py-1 rounded-lg font-bold text-[11px] role-edit-only">Shift</button>
           <button onclick="bulkTogglePrivate()" class="bg-purple-600 px-2 py-1 rounded-lg font-semibold text-[11px] role-admin-only"><i class="fa-solid fa-lock"></i></button>
           <button onclick="bulkDeleteSelected()" class="bg-rose-600 px-2 py-1 rounded-lg font-bold text-[11px] role-admin-only"><i class="fa-solid fa-trash"></i></button>
           <button onclick="clearSelection()" class="bg-slate-800 hover:bg-rose-600 text-slate-200 px-2 py-1 rounded-lg font-bold text-[11px]">✕ Clear</button>
@@ -466,7 +522,7 @@
           <span>Arrange</span>
         </button>
 
-        <button onclick="openItemModal()" class="bg-gradient-to-tr from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white w-11 h-11 rounded-2xl font-bold flex items-center justify-center shadow-lg glow-cyan -mt-5 border-2 border-[#060b19] role-edit-only" title="Add New Item">
+        <button onclick="openItemModal()" class="bg-gradient-to-tr from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white w-11 h-11 rounded-2xl font-bold flex items-center justify-center shadow-lg glow-cyan -mt-5 border-2 border-[#060b19] role-edit-only" title="Add New Equipment">
           <i class="fa-solid fa-plus text-base"></i>
         </button>
 
@@ -483,7 +539,7 @@
     </nav>
   </div>
 
-  <!-- ================= MODAL 1: ADD / EDIT ITEM (With Smart Photo Studio + Unsaved Guard) ================= -->
+  <!-- ================= MODAL 1: ADD / EDIT ITEM (BoxTrack Smart Autofill + Photo Studio + Unsaved Guard) ================= -->
   <div id="itemModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-cyan-500/30 flex flex-col max-h-[86dvh] my-auto">
       <div class="bg-slate-950 text-white px-3.5 py-2.5 flex justify-between items-center shrink-0 border-b border-cyan-500/20">
@@ -504,7 +560,7 @@
         <div class="flex items-center justify-between bg-emerald-500/10 border border-emerald-400/40 p-2 rounded-xl">
           <div>
             <div class="font-bold text-emerald-700 dark:text-emerald-300">✅ भौतिक मिलान हो गया (Verified in Stock)</div>
-            <div class="text-[10px] text-emerald-600/80 dark:text-emerald-400/80">मिलान होते ही Single-Line Timestamp रिकॉर्ड होगा।</div>
+            <div class="text-[10px] text-emerald-600/80 dark:text-emerald-400/80">Single-line English Timestamp auto-save hoga।</div>
           </div>
           <input type="checkbox" id="fVerified" class="w-5 h-5 accent-emerald-500">
         </div>
@@ -524,7 +580,6 @@
                 <input type="file" id="fGalleryInput" accept="image/*" onchange="handlePhotoUpload(event, 'item')" class="hidden">
               </label>
             </div>
-            <!-- ✨ SMART PHOTO STUDIO BUTTON (Remove BG + Plain Color BG) -->
             <button type="button" onclick="openPhotoStudio('item')" class="w-full mt-1 py-1.5 px-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-[10px] font-extrabold shadow flex items-center justify-center gap-1">
               ✨ Remove BG / Studio
             </button>
@@ -533,9 +588,10 @@
 
           <div class="flex-1 w-full space-y-2">
             <div class="grid grid-cols-3 gap-2">
-              <div class="col-span-2">
-                <label class="font-semibold block mb-0.5">Equipment / Box Name *</label>
-                <input type="text" id="fName" required class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg">
+              <div class="col-span-2 relative">
+                <label class="font-semibold block mb-0.5">Equipment / Box Name * <span class="text-[9px] text-cyan-500">(Auto-Suggest)</span></label>
+                <input type="text" id="fName" required autocomplete="off" oninput="onItemNameAutofill()" onfocus="onItemNameAutofill()" onblur="setTimeout(()=>hideAutofill('fNameAutofill'), 180)" placeholder="Type 2 letters (e.g. Ver, Bea, Len)..." class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg">
+                <div id="fNameAutofill" class="autofill-dropdown hidden"></div>
               </div>
               <div>
                 <label class="font-semibold block mb-0.5">Sr. No. (#)</label>
@@ -580,7 +636,7 @@
         <div class="bg-indigo-50/70 dark:bg-indigo-950/30 p-2.5 rounded-xl border border-indigo-200 dark:border-indigo-900">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div><label class="text-[10px] font-bold block mb-0.5">1. Lab Room</label><select id="fLab" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded-lg"></select></div>
-            <div><label class="text-[10px] font-bold block mb-0.5">2. Godrej / Rack</label><select id="fGodrej" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded-lg"></select></div>
+            <div><label class="text-[10px] font-bold block mb-0.5">2. Godrej / Table / Rack</label><select id="fGodrej" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded-lg"></select></div>
             <div><label class="text-[10px] font-bold block mb-0.5">3. Partition / Shelf</label><select id="fPartition" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded-lg"></select></div>
           </div>
         </div>
@@ -627,7 +683,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 2: ✨ SMART PHOTO STUDIO (Remove BG -> PNG + Plain Color Backgrounds) ================= -->
+  <!-- ================= MODAL 2: ✨ SMART PHOTO STUDIO ================= -->
   <div id="photoStudioModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[80] hidden flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-cyan-400/40 flex flex-col max-h-[90dvh] my-auto">
       <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-purple-950 text-white px-4 py-2.5 flex justify-between items-center shrink-0">
@@ -636,7 +692,6 @@
       </div>
 
       <div class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs">
-        <!-- Source Photo Picker -->
         <div class="grid grid-cols-2 gap-2">
           <label class="py-2 px-3 rounded-xl bg-indigo-600 text-white font-bold text-center cursor-pointer flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-camera"></i> Take Photo
@@ -648,13 +703,11 @@
           </label>
         </div>
 
-        <!-- Live Studio Canvas Preview -->
-        <div class="checker-bg rounded-2xl border-2 border-cyan-400/40 overflow-hidden flex items-center justify-center min-h-[210px] max-h-[260px] relative">
-          <canvas id="studioCanvas" class="max-h-[250px] max-w-full object-contain"></canvas>
+        <div class="checker-bg rounded-2xl border-2 border-cyan-400/40 overflow-hidden flex items-center justify-center min-h-[200px] max-h-[250px] relative">
+          <canvas id="studioCanvas" class="max-h-[240px] max-w-full object-contain"></canvas>
           <div id="studioEmptyHint" class="text-slate-600 font-bold text-xs p-6 text-center">ऊपर से फोटो चुनें — बैकग्राउंड हटाकर साफ़ PNG या प्लेन कलर बैकग्राउंड लगाएँ!</div>
         </div>
 
-        <!-- Cutout Mode & Sensitivity -->
         <div class="bg-slate-100 dark:bg-slate-800/80 p-2.5 rounded-xl border space-y-2">
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="applyStudioCutout('smart')" class="flex-1 py-1.5 px-2 rounded-lg bg-cyan-600 text-white font-bold text-[11px]">⚡ Free Smart BG Remove</button>
@@ -668,9 +721,8 @@
           </div>
         </div>
 
-        <!-- Plain Background Swatches -->
         <div class="space-y-1.5">
-          <div class="font-bold text-[11px] text-indigo-600 dark:text-cyan-300">🎨 Select Output Background (PNG or Plain Color):</div>
+          <div class="font-bold text-[11px] text-indigo-600 dark:text-cyan-300">🎨 Output Background:</div>
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[10px] font-bold">
             <button type="button" onclick="setStudioBg('transparent')" class="py-1.5 rounded-lg border checker-bg text-slate-900">PNG</button>
             <button type="button" onclick="setStudioBg('#ffffff')" class="py-1.5 rounded-lg border bg-white text-slate-900">White</button>
@@ -693,24 +745,24 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 3: ⚡ UPGRADED QUICK ARRANGE (Live Search + Quick-Pick Any Physical Box) ================= -->
+  <!-- ================= MODAL 3: ⚡ QUICK ARRANGE WITH SMART AUTOFILL ================= -->
   <div id="quickArrangeModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-orange-400/50 flex flex-col max-h-[88dvh] my-auto">
       <div class="bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-2.5 flex justify-between items-center shrink-0">
         <div>
-          <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> Quick Arrange (Unpacked Picker)</h3>
-          <p id="qaCounterText" class="text-[10px] text-orange-100">0 items remaining</p>
+          <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> Quick Arrange (Smart Box Picker)</h3>
+          <p id="qaCounterText" class="text-[10px] text-orange-100">0 unpacked items</p>
         </div>
         <button onclick="closeModal('quickArrangeModal')" class="bg-black/25 hover:bg-black/40 text-white px-2.5 py-1 rounded-lg text-xs font-bold">✕ Close</button>
       </div>
 
-      <!-- LIVE SEARCH + SCOPE FILTER + QUICK-PICK STRIP -->
       <div class="bg-orange-500/10 px-3 py-2 border-b space-y-2 text-xs shrink-0">
         <div class="flex items-center gap-2">
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-[11px]"></i>
-            <input type="text" id="qaSearchInput" oninput="loadQuickArrangeQueue()" placeholder="हाथ में जो सामान है उसका नाम लिखें..." class="w-full pl-7 pr-6 py-1.5 rounded-xl border bg-white dark:bg-slate-900 text-xs outline-none focus:ring-1 focus:ring-orange-400">
-            <button onclick="document.getElementById('qaSearchInput').value='';loadQuickArrangeQueue();" class="absolute right-2 top-1.5 text-slate-400 text-xs">✕</button>
+            <input type="text" id="qaSearchInput" autocomplete="off" oninput="onQaSearchInput()" onfocus="onQaSearchInput()" onblur="setTimeout(()=>hideAutofill('qaAutofill'), 180)" placeholder="हाथ में जो सामान है उसके 2 अक्षर लिखें..." class="w-full pl-7 pr-6 py-1.5 rounded-xl border bg-white dark:bg-slate-900 text-xs outline-none focus:ring-1 focus:ring-orange-400">
+            <button onclick="document.getElementById('qaSearchInput').value='';hideAutofill('qaAutofill');loadQuickArrangeQueue();" class="absolute right-2 top-1.5 text-slate-400 text-xs">✕</button>
+            <div id="qaAutofill" class="autofill-dropdown hidden"></div>
           </div>
           <select id="qaClassFilter" onchange="loadQuickArrangeQueue()" class="p-1.5 rounded-xl border bg-white dark:bg-slate-900 font-semibold text-[11px]">
             <option value="ALL">All Unpacked</option>
@@ -720,7 +772,6 @@
             <option value="9-10_ALL">Class 9-10</option>
           </select>
         </div>
-        <!-- Horizontal Quick-Pick Unpacked Chips -->
         <div id="qaQuickPickChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[10.5px]"></div>
       </div>
 
@@ -735,7 +786,212 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 4: 🖼️ PRO VISUAL GALLERY + LIGHTBOX ================= -->
+  <!-- ================= MODAL 4: SMART ISSUE MODAL (👨‍🏫 Teacher vs 🎓 Student + Qty) ================= -->
+  <div id="issueModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-amber-500/40 flex flex-col max-h-[88dvh]">
+      <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-4 py-3 flex justify-between items-center shrink-0">
+        <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-hand"></i> Smart Issue Equipment</h3>
+        <button onclick="closeModal('issueModal')" class="text-amber-100 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-3 text-xs">
+        <input type="hidden" id="issueItemId">
+        <div id="issueItemLabel" class="font-bold bg-slate-100 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700"></div>
+
+        <!-- Step 1: Teacher vs Student Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-200 dark:bg-slate-800 rounded-xl font-bold">
+          <button type="button" id="issueTabTeacher" onclick="setIssueRoleTab('Teacher')" class="py-2 rounded-lg bg-indigo-600 text-white shadow">👨‍🏫 Teacher</button>
+          <button type="button" id="issueTabStudent" onclick="setIssueRoleTab('Student')" class="py-2 rounded-lg text-slate-600 dark:text-slate-300">🎓 Student</button>
+        </div>
+
+        <!-- TEACHER PANE -->
+        <div id="issueTeacherPane" class="space-y-2">
+          <div class="relative">
+            <label class="font-bold block mb-1 text-indigo-600 dark:text-cyan-300">Teacher Name (Type 1-2 letters for Autofill) *</label>
+            <input type="text" id="issueTeacherInput" autocomplete="off" oninput="onIssueTeacherAutofill()" onfocus="onIssueTeacherAutofill()" onblur="setTimeout(()=>hideAutofill('issueTeacherAutofill'), 180)" placeholder="Type e.g. Ma, Te, San..." class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl outline-none focus:ring-2 focus:ring-cyan-400">
+            <div id="issueTeacherAutofill" class="autofill-dropdown hidden"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500">
+            <span>Directory me naya naam ho toh save kar lein:</span>
+            <button type="button" onclick="quickSaveNewTeacherFromIssue()" class="text-indigo-600 dark:text-cyan-400 font-bold hover:underline">+ Save Teacher</button>
+          </div>
+        </div>
+
+        <!-- STUDENT PANE (Dual Smart Search: Direct Name/Roll OR Session->Class->Section!) -->
+        <div id="issueStudentPane" class="hidden space-y-2.5">
+          <div class="grid grid-cols-3 gap-1.5">
+            <div>
+              <label class="text-[10px] font-bold block mb-0.5">Session</label>
+              <select id="issueStuSession" onchange="onIssueStudentAutofill()" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg text-[11px] font-semibold">
+                <option value="ALL">All Sessions</option>
+                <option value="2026-27" selected>2026-27</option>
+                <option value="2025-26">2025-26</option>
+                <option value="2027-28">2027-28</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold block mb-0.5">Class</label>
+              <select id="issueStuClass" onchange="onIssueStudentAutofill()" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg text-[11px] font-semibold">
+                <option value="ALL">All Classes</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold block mb-0.5">Section</label>
+              <select id="issueStuSection" onchange="onIssueStudentAutofill()" class="w-full px-2 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg text-[11px] font-semibold">
+                <option value="ALL">All Sec</option>
+                <option value="A">Sec A</option>
+                <option value="B">Sec B</option>
+                <option value="C">Sec C</option>
+                <option value="Sci-A">Sci-A</option>
+                <option value="Sci-B">Sci-B</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2 relative">
+              <label class="font-bold block mb-0.5 text-amber-600 dark:text-amber-300">Student Name (Direct Search) *</label>
+              <input type="text" id="issueStuName" autocomplete="off" oninput="onIssueStudentAutofill()" onfocus="onIssueStudentAutofill()" onblur="setTimeout(()=>hideAutofill('issueStudentAutofill'), 180)" placeholder="Type student name or roll..." class="w-full px-2.5 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl outline-none focus:ring-2 focus:ring-amber-400">
+              <div id="issueStudentAutofill" class="autofill-dropdown hidden"></div>
+            </div>
+            <div>
+              <label class="font-bold block mb-0.5">Roll No.</label>
+              <input type="text" id="issueStuRoll" placeholder="e.g. 14" class="w-full px-2.5 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl font-mono text-center">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[10px]">
+            <button type="button" onclick="openDirectoryModal()" class="text-cyan-600 dark:text-cyan-400 font-bold hover:underline">🔄 Sync Smart Class Students</button>
+            <button type="button" onclick="quickSaveNewStudentFromIssue()" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">+ Save Student</button>
+          </div>
+        </div>
+
+        <!-- Quantity & Return Date -->
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200 dark:border-slate-800">
+          <div>
+            <label class="font-bold block mb-1">Issue Qty <span id="issueAvailHint" class="text-[9.5px] text-emerald-500"></span></label>
+            <input type="number" id="issueQty" min="1" value="1" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-xl font-bold text-center">
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Expected Return Date</label>
+            <input type="date" id="issueReturnDate" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-xl">
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button onclick="closeModal('issueModal')" class="px-4 py-2 rounded-xl border font-semibold">Cancel</button>
+          <button onclick="confirmIssueItem()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold shadow">🤝 Confirm Issue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4B: SMART RETURN MODAL (OK vs Damaged Condition!) ================= -->
+  <div id="returnModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-emerald-500/40">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3 flex justify-between items-center">
+        <h3 class="font-bold text-sm"><i class="fa-solid fa-rotate-left mr-1.5"></i> Return Equipment Check</h3>
+        <button onclick="closeModal('returnModal')" class="text-emerald-100 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <input type="hidden" id="returnItemId">
+        <div id="returnItemInfo" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border space-y-0.5"></div>
+
+        <div class="space-y-1.5">
+          <label class="font-bold block">Return Condition:</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="retBtnOk" onclick="setReturnCondition('OK')" class="py-2 rounded-xl bg-emerald-600 text-white font-bold shadow">✅ Return OK</button>
+            <button type="button" id="retBtnDmg" onclick="setReturnCondition('DAMAGED')" class="py-2 rounded-xl border border-rose-400/50 text-rose-500 font-bold">⚠️ Damaged</button>
+          </div>
+        </div>
+
+        <div id="returnDmgQtyBox" class="hidden bg-rose-500/10 border border-rose-400/40 p-2.5 rounded-xl space-y-1.5">
+          <label class="font-bold text-rose-600 dark:text-rose-300 block">Kitni Qty Damage hui?</label>
+          <input type="number" id="returnDmgQty" min="1" value="1" class="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900 font-bold text-center">
+          <input type="text" id="returnNote" placeholder="Damage remark (e.g. glass cracked)" class="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button onclick="closeModal('returnModal')" class="px-4 py-1.5 rounded-xl border">Cancel</button>
+          <button onclick="confirmReturnItem()" class="px-5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold shadow">Confirm Return</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: 🎓 SHARED STUDENTS & TEACHERS DIRECTORY (school_shared) ================= -->
+  <div id="directoryModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-amber-400/40 flex flex-col max-h-[88dvh] my-auto">
+      <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-amber-950 text-white px-4 py-3 flex justify-between items-center shrink-0">
+        <div>
+          <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-amber-400"></i> Shared School Directory (Firebase + Smart Class Sync)</h3>
+          <p class="text-[10px] text-indigo-200/80">Saved in <code>school_shared/students</code> & <code>school_shared/teachers</code> — Ready for Smart Class merge!</p>
+        </div>
+        <button onclick="closeModal('directoryModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Directory Tabs -->
+      <div class="bg-slate-100 dark:bg-slate-950 px-3 py-2 border-b flex gap-1.5 text-[11px] font-bold shrink-0">
+        <button id="dirTab_students" onclick="switchDirectoryTab('students')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white">🎓 Students (<span id="dirStuCount">0</span>)</button>
+        <button id="dirTab_teachers" onclick="switchDirectoryTab('teachers')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border">👨‍🏫 Teachers (<span id="dirTchCount">0</span>)</button>
+        <button id="dirTab_sync" onclick="switchDirectoryTab('sync')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border">☁️ Smart Class Sync / CSV</button>
+      </div>
+
+      <div class="p-3.5 overflow-y-auto flex-1 text-xs">
+        <!-- PANE 1: STUDENTS LIST & QUICK ADD -->
+        <div id="dirPane_students" class="space-y-3">
+          <form onsubmit="addStudentToDirectory(event)" class="bg-amber-500/10 border border-amber-400/30 p-2.5 rounded-xl grid grid-cols-2 sm:grid-cols-6 gap-1.5">
+            <input type="text" id="dirStuName" required placeholder="Student Name *" class="col-span-2 px-2 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <input type="text" id="dirStuSession" value="2026-27" placeholder="Session" class="px-2 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <select id="dirStuClass" class="px-2 py-1.5 rounded-lg border bg-white dark:bg-slate-800"><option value="9">9</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option></select>
+            <input type="text" id="dirStuSec" value="A" placeholder="Sec" class="px-2 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <input type="text" id="dirStuRoll" placeholder="Roll" class="px-2 py-1.5 rounded-lg border bg-white dark:bg-slate-800 font-mono">
+            <button type="submit" class="col-span-2 sm:col-span-6 py-1.5 rounded-lg bg-amber-600 text-white font-bold">+ Add Student to Shared Firebase</button>
+          </form>
+
+          <input type="text" id="dirStuFilter" oninput="renderDirectoryLists()" placeholder="Search saved students (Name, Class, Roll)..." class="w-full px-3 py-1.5 rounded-xl border bg-slate-50 dark:bg-slate-800 outline-none">
+          <div id="dirStudentsList" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <!-- PANE 2: TEACHERS DIRECTORY -->
+        <div id="dirPane_teachers" class="hidden space-y-3">
+          <form onsubmit="addTeacherToDirectory(event)" class="bg-indigo-500/10 border border-indigo-400/30 p-2.5 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            <input type="text" id="dirTchName" required placeholder="Teacher Name *" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <input type="text" id="dirTchSubj" placeholder="Subject / Dept (e.g. PHY 11-12)" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <button type="submit" class="py-1.5 px-3 rounded-lg bg-indigo-600 text-white font-bold">+ Add Teacher</button>
+          </form>
+          <div id="dirTeachersList" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+        </div>
+
+        <!-- PANE 3: SMART CLASS GOOGLE SHEET LIVE PULL & CSV/JSON IMPORT -->
+        <div id="dirPane_sync" class="hidden space-y-3">
+          <div class="bg-cyan-500/10 border border-cyan-400/40 p-3 rounded-xl space-y-2">
+            <div class="font-bold text-cyan-700 dark:text-cyan-300">🔗 1-Click Sync from Smart Class Google Sheet</div>
+            <p class="text-[10.5px] opacity-85">Apni Smart Class Google Sheet me ZIP ke andar diya gaya <code>SmartClass_StudentReader.gs</code> deploy karein aur uska <code>/exec</code> URL niche paste karke <b>Sync Students</b> dabayein—saare students Firebase ke <code>school_shared/students</code> me save ho jayenge!</p>
+            <input type="url" id="smartClassSheetUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" class="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800 font-mono text-[10px]">
+            <button onclick="syncStudentsFromSmartClassSheet()" id="btnPullSmartClass" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold shadow">
+              🔄 Sync Students from Smart Class Sheet ➔ Firebase
+            </button>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-400/40 p-3 rounded-xl space-y-2">
+            <div class="font-bold text-emerald-700 dark:text-emerald-300">📥 Bulk Import Students via CSV / JSON (UDISE / Excel)</div>
+            <p class="text-[10.5px] opacity-85">Columns auto-detect honge: <code>Name, Session, Class, Section, Roll</code></p>
+            <label class="block w-full py-2 px-3 rounded-xl bg-emerald-600 text-white font-bold text-center cursor-pointer shadow">
+              <i class="fa-solid fa-file-import mr-1.5"></i> Upload Student CSV / JSON File
+              <input type="file" accept=".csv,.json" onchange="importStudentsFile(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 6: GALLERY + LIGHTBOX ================= -->
   <div id="galleryModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-5xl w-full overflow-hidden border border-cyan-500/30 flex flex-col max-h-[88dvh] h-[88dvh] my-auto">
       <div class="bg-slate-950 text-white px-3.5 py-2.5 flex flex-wrap justify-between items-center gap-2 shrink-0">
@@ -772,7 +1028,6 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN PHOTO LIGHTBOX -->
   <div id="lightboxModal" class="fixed inset-0 bg-black/92 z-[85] hidden flex items-center justify-center p-3 no-print" onclick="if(event.target===this) closeModal('lightboxModal')">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-cyan-500/40">
       <div class="bg-slate-950 text-white px-3.5 py-2.5 flex justify-between items-center">
@@ -786,7 +1041,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 5: 🖨️ ZERO-BLANK-PAGE WYSIWYG PRINT STUDIO (Color/B&W + Photo Catalog Formats) ================= -->
+  <!-- ================= MODAL 7: 🖨️ PRINT STUDIO (With Pending Dues Preset & 3 Formats) ================= -->
   <div id="printModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-xs z-50 hidden flex items-center justify-center p-1.5 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-6xl w-full overflow-hidden border border-cyan-500/30 flex flex-col max-h-[88dvh] h-[88dvh] my-auto">
 
@@ -810,7 +1065,7 @@
         <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-[11px] font-bold">
           <div class="flex items-center gap-1.5 shrink-0">
             <button onclick="switchPrintTab('tabCols')" id="btn_tabCols" class="ptab-btn bg-indigo-600 text-white px-2.5 py-1 rounded-lg">📋 1. Format & Cols</button>
-            <button onclick="switchPrintTab('tabFilter')" id="btn_tabFilter" class="ptab-btn bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border">🔍 2. Class, Presets & Align</button>
+            <button onclick="switchPrintTab('tabFilter')" id="btn_tabFilter" class="ptab-btn bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border">🔍 2. Presets, Dues & Align</button>
             <button onclick="switchPrintTab('tabPage')" id="btn_tabPage" class="ptab-btn bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border">📄 3. Margins & Fonts</button>
             <button onclick="switchPrintTab('tabSign')" id="btn_tabSign" class="ptab-btn bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border">✍️ 4. Signatures</button>
             <button onclick="switchPrintTab('tabFooter')" id="btn_tabFooter" class="ptab-btn bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border">⚙️ 5. Header & QR</button>
@@ -819,14 +1074,14 @@
         </div>
 
         <div id="printOptionsDrawer" class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] max-h-[34dvh] overflow-y-auto">
-          <!-- TAB 1: PRINT FORMAT (Register / Photo-Table / 2-Col Photo Cards) + COLUMNS -->
           <div id="tabCols" class="ptab-pane space-y-2">
             <div class="bg-cyan-500/10 border border-cyan-400/40 p-2 rounded-lg flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold text-cyan-800 dark:text-cyan-300">🖨️ Print Layout Format:</span>
               <select id="pLayoutFormat" onchange="updateLivePrintPreview()" class="p-1 rounded-lg border bg-white dark:bg-slate-900 font-bold text-xs">
-                <option value="TABLE">📋 Standard Register Table (Fast & Compact)</option>
+                <option value="TABLE">📋 Standard Register Table</option>
                 <option value="PHOTO_TABLE">📷 Table + Equipment Photos Column</option>
                 <option value="PHOTO_CARDS">🖼️ 2-Column Visual Photo Catalog (Color Cards)</option>
+                <option value="DUES_REGISTER">🤝 Pending Issued / No-Dues Register</option>
               </select>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">
@@ -843,14 +1098,14 @@
             </div>
           </div>
 
-          <!-- TAB 2 -->
           <div id="tabFilter" class="ptab-pane hidden space-y-2">
             <div class="bg-emerald-500/10 p-2 rounded border border-emerald-400/30 flex flex-wrap items-center gap-1.5">
-              <span class="font-bold text-emerald-700 dark:text-emerald-300 text-[10px]">⚡ 1-Click Handover Pack:</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300 text-[10px]">⚡ 1-Click Packs:</span>
               <button onclick="applyHandoverPreset('PHY')" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">11-12 PHY Stock</button>
               <button onclick="applyHandoverPreset('CHEM')" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">Chem Handover</button>
               <button onclick="applyHandoverPreset('BIO')" class="px-2 py-0.5 rounded bg-teal-600 text-white text-[10px] font-bold">Bio Handover</button>
-              <button onclick="applyHandoverPreset('ISM910')" class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">9-10 ISM Handover</button>
+              <button onclick="applyHandoverPreset('ISM910')" class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">9-10 ISM</button>
+              <button onclick="applyHandoverPreset('DUES')" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">🤝 Pending Dues Sheet</button>
               <button onclick="applyHandoverPreset('RESET')" class="px-2 py-0.5 rounded bg-slate-600 text-white text-[10px] font-bold">Reset</button>
             </div>
 
@@ -877,7 +1132,7 @@
                   <option value="PHOTOS_ONLY">📷 Only Items With Photos</option>
                   <option value="WORKING_ONLY">Only Working</option>
                   <option value="DAMAGED_ONLY">Only Damaged</option>
-                  <option value="ISSUED_ONLY">Only Issued</option>
+                  <option value="ISSUED_ONLY">🤝 Only Issued (Pending Dues)</option>
                   <option value="TRANSFERRED_9_10">Only In 9-10 ISM Lab</option>
                 </select>
               </div>
@@ -904,10 +1159,9 @@
             </div>
           </div>
 
-          <!-- TAB 3 -->
           <div id="tabPage" class="ptab-pane hidden space-y-2">
             <div id="landscapeTipBanner" class="hidden bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-lg text-[10px] text-amber-800 dark:text-amber-200 font-semibold">
-              💡 <b>Mobile Print Tip:</b> Landscape select karne par Android Print dialog me bhi Orientation ko <b>Landscape</b> zaroor select karein taaki full page print ho (half-page na ho).
+              💡 <b>Mobile Print Tip:</b> Landscape select karne par Android Print dialog me bhi Orientation ko <b>Landscape</b> zaroor select karein।
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div class="bg-white dark:bg-slate-800 p-2 rounded border">
@@ -974,7 +1228,6 @@
             </div>
           </div>
 
-          <!-- TAB 4 -->
           <div id="tabSign" class="ptab-pane hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="bg-white dark:bg-slate-800 p-2 rounded border space-y-1">
               <div class="font-bold text-indigo-500">👔 Top Header In-charges:</div>
@@ -997,7 +1250,6 @@
             </div>
           </div>
 
-          <!-- TAB 5 -->
           <div id="tabFooter" class="ptab-pane hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div class="bg-white dark:bg-slate-800 p-2 rounded border space-y-1">
               <div class="font-bold text-indigo-500">🕒 Date-Time & Footer</div>
@@ -1012,7 +1264,7 @@
                 <span>📱 Last Page Verification QR (Login-Protected)</span>
                 <input type="checkbox" id="chkShowQr" checked onchange="updateLivePrintPreview()" class="w-4 h-4 accent-emerald-500">
               </label>
-              <p class="text-[9.5px] opacity-80">QR scan karne par unauthorized user ko pehle Login Gate dikhega — bina permission koi data nahi dekh sakta.</p>
+              <p class="text-[9.5px] opacity-80">QR scan karne par unauthorized user ko pehle Login Gate dikhega।</p>
             </div>
           </div>
         </div>
@@ -1026,79 +1278,15 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 6: 👥 TEAM & LAB TECHNICIAN ROLES (Admin Only) ================= -->
-  <div id="rolesModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-violet-500/40 flex flex-col max-h-[88dvh] my-auto">
-      <div class="bg-gradient-to-r from-indigo-950 to-violet-950 text-white px-4 py-3 flex justify-between items-center shrink-0">
-        <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-users-gear text-cyan-400"></i> Team & Lab Technician Permissions</h3>
-        <button onclick="closeModal('rolesModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="p-4 overflow-y-auto flex-1 space-y-3 text-xs">
-        <form onsubmit="createTeamMemberAccount(event)" class="bg-indigo-500/10 border border-indigo-400/30 p-3 rounded-xl space-y-2">
-          <div class="font-bold text-indigo-700 dark:text-cyan-300">➕ Create New Account (Lab Technician / Viewer / Admin)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input type="text" id="newMemName" required placeholder="Full Name (e.g. Lab Tech)" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
-            <select id="newMemRole" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800 font-bold">
-              <option value="technician">🔧 Lab Technician (Verify/Arrange/Photo)</option>
-              <option value="viewer">👁️ Viewer (Read-Only + Print)</option>
-              <option value="admin">👑 Admin (Full Control)</option>
-            </select>
-            <input type="email" id="newMemEmail" required placeholder="Email ID" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
-            <input type="password" id="newMemPass" required minlength="6" placeholder="Password (min 6 chars)" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
-          </div>
-          <button type="submit" id="createMemBtn" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold shadow">Create & Assign Permission</button>
-          <p class="text-[9.5px] text-slate-500">Technician sirf Verify, Arrange, Photo aur Issue kar sakta hai — Delete, Clear Logs, Cloud Settings ya Private items access nahi kar sakta.</p>
-        </form>
-
-        <div class="space-y-1.5">
-          <div class="font-bold text-slate-600 dark:text-slate-300 uppercase text-[10px]">Authorized Team Members</div>
-          <div id="rolesListBox" class="space-y-1.5"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL 7: 🔐 APP LOCK & BIOMETRIC FINGERPRINT SETTINGS ================= -->
-  <div id="appLockModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-cyan-500/40">
-      <div class="bg-slate-950 text-white px-4 py-3 flex justify-between items-center">
-        <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-cyan-400"></i> App Lock & Biometric</h3>
-        <button onclick="closeModal('appLockModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="p-4 space-y-3 text-xs">
-        <label class="flex items-center justify-between bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-xl cursor-pointer">
-          <div>
-            <div class="font-bold text-cyan-700 dark:text-cyan-300">Always Lock on App Open</div>
-            <div class="text-[10px] text-slate-500">Har baar app kholne par PIN ya Fingerprint maangega</div>
-          </div>
-          <input type="checkbox" id="chkAppLockEnabled" onchange="saveAppLockSettings()" class="w-5 h-5 accent-cyan-500">
-        </label>
-
-        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl space-y-2 border">
-          <div class="font-bold">Biometric (Fingerprint / Face ID)</div>
-          <p id="bioStatusText" class="text-[10px] text-slate-500">Checking device biometric sensor...</p>
-          <button onclick="registerDeviceBiometric()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold shadow">
-            <i class="fa-solid fa-fingerprint mr-1"></i> Register / Update Fingerprint
-          </button>
-        </div>
-
-        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl space-y-2 border">
-          <div class="font-bold">Change 4-Digit App PIN</div>
-          <div class="flex gap-2">
-            <input type="password" id="newAppPinInput" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" class="flex-1 px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900 font-mono text-center tracking-widest">
-            <button onclick="updateAppPin()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Update</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL 8: ⚙️ SETTINGS, BACKUP HUB & SCROLLABLE LOGS ================= -->
+  <!-- ================= MODAL 8: ⚙️ SETTINGS (With Draft Buffer + Auto-Cascade Rename + Unsaved Guard!) ================= -->
   <div id="settingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-cyan-500/30 flex flex-col max-h-[88dvh] my-auto">
       <div class="bg-slate-950 text-white px-4 py-2.5 flex justify-between items-center shrink-0">
-        <h3 class="font-bold text-xs sm:text-sm">⚙️ Backup Hub, Columns, Master Lists & Logs</h3>
-        <button onclick="closeModal('settingsModal')" class="text-slate-300 hover:text-white px-2 text-base"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="font-bold text-xs sm:text-sm">⚙️ Settings: Backup Hub, Master Lists (Rename & Save) & Logs</h3>
+        <div class="flex items-center gap-1.5">
+          <button id="settingsTopSaveBtn" onclick="saveMasterListDraft()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-lg text-xs font-bold shadow animate-pulse">💾 Save Changes</button>
+          <button onclick="attemptCloseSettingsModal()" class="text-slate-300 hover:text-white px-2 text-base"><i class="fa-solid fa-xmark"></i></button>
+        </div>
       </div>
 
       <div class="p-3.5 overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
@@ -1135,27 +1323,38 @@
             </div>
           </div>
 
-          <!-- MASTER LISTS -->
+          <!-- MASTER LISTS WITH RENAME (AUTO-CASCADE) + SAVE GUARD -->
           <div class="bg-slate-100 dark:bg-slate-800/80 p-3 rounded-xl border space-y-2.5 role-edit-only">
+            <div class="flex items-center justify-between">
+              <div class="font-bold text-indigo-600 dark:text-cyan-300 text-xs">🏷️ Master Lists (✏️ Rename Auto-Updates Inventory)</div>
+            </div>
+            <div id="masterDraftBanner" class="hidden bg-amber-500/15 border border-amber-400/50 p-2 rounded-lg flex items-center justify-between gap-2 text-[10.5px]">
+              <span class="font-bold text-amber-700 dark:text-amber-300">● Unsaved List Changes!</span>
+              <div class="flex gap-1.5">
+                <button onclick="discardMasterListDraft()" class="px-2 py-0.5 rounded bg-slate-600 text-white font-bold">Discard</button>
+                <button onclick="saveMasterListDraft()" class="px-2.5 py-0.5 rounded bg-emerald-600 text-white font-bold">💾 Save</button>
+              </div>
+            </div>
+
             <div>
               <label class="font-semibold block mb-1">Lab Rooms</label>
-              <div class="flex gap-1"><input id="newLabTxt" placeholder="e.g. Dark Room" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterItem('labs','newLabTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
-              <div id="chipLabs" class="flex flex-wrap gap-1 mt-1.5"></div>
+              <div class="flex gap-1"><input id="newLabTxt" placeholder="e.g. Dark Room" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterDraftItem('labs','newLabTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
+              <div id="chipLabs" class="flex flex-wrap gap-1.5 mt-1.5"></div>
             </div>
             <div>
-              <label class="font-semibold block mb-1">Godrej / Racks</label>
-              <div class="flex gap-1"><input id="newGodrejTxt" placeholder="e.g. Godrej No. 6" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterItem('godrejs','newGodrejTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
-              <div id="chipGodrejs" class="flex flex-wrap gap-1 mt-1.5"></div>
+              <label class="font-semibold block mb-1">Godrej / Tables / Racks</label>
+              <div class="flex gap-1"><input id="newGodrejTxt" placeholder="e.g. Table 3 (9-10)" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterDraftItem('godrejs','newGodrejTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
+              <div id="chipGodrejs" class="flex flex-wrap gap-1.5 mt-1.5"></div>
             </div>
             <div>
               <label class="font-semibold block mb-1">Partitions / Shelves</label>
-              <div class="flex gap-1"><input id="newPartTxt" placeholder="e.g. Shelf-3" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterItem('partitions','newPartTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
-              <div id="chipPartitions" class="flex flex-wrap gap-1 mt-1.5"></div>
+              <div class="flex gap-1"><input id="newPartTxt" placeholder="e.g. Shelf-3" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterDraftItem('partitions','newPartTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
+              <div id="chipPartitions" class="flex flex-wrap gap-1.5 mt-1.5"></div>
             </div>
             <div>
               <label class="font-semibold block mb-1">Experiment Kits</label>
-              <div class="flex gap-1"><input id="newExpTxt" placeholder="e.g. Meter Bridge" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterItem('experiments','newExpTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
-              <div id="chipExperiments" class="flex flex-wrap gap-1 mt-1.5"></div>
+              <div class="flex gap-1"><input id="newExpTxt" placeholder="e.g. Meter Bridge" class="flex-1 px-2 py-1 border rounded dark:bg-slate-900"><button onclick="addMasterDraftItem('experiments','newExpTxt')" class="bg-indigo-600 text-white px-3 rounded font-bold">+</button></div>
+              <div id="chipExperiments" class="flex flex-wrap gap-1.5 mt-1.5"></div>
             </div>
           </div>
 
@@ -1176,84 +1375,54 @@
               <button type="button" onclick="clearActivityLogs()" class="bg-rose-500/15 border border-rose-400/40 text-rose-500 px-2 py-0.5 rounded text-[10px] font-bold role-admin-only">🔒 Clear</button>
             </div>
           </div>
-          <div id="activityLogBox" class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200 dark:border-slate-700 h-72 max-h-72 overflow-y-auto space-y-2 shadow-inner"></div>
+          <div id="activityLogBox" class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200 dark:border-slate-700 h-80 max-h-80 overflow-y-auto space-y-2 shadow-inner"></div>
+        </div>
+      </div>
+
+      <div class="bg-slate-100 dark:bg-slate-950 px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center shrink-0">
+        <span class="text-[10px] text-slate-500">Tip: Rename karke Save karte hi poori inventory update ho jati hai।</span>
+        <div class="flex gap-2">
+          <button onclick="attemptCloseSettingsModal()" class="px-4 py-1.5 rounded-xl border text-xs font-semibold">Close</button>
+          <button onclick="saveMasterListDraft()" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow role-edit-only">💾 Save Master Lists</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 9: ☁️ CLOUD CONFIG & HEALTH CHECKER ================= -->
-  <div id="cloudModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-[110] hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-cyan-500/40 flex flex-col max-h-[88dvh]">
-      <div class="bg-slate-950 text-white px-4 py-3 flex justify-between items-center shrink-0">
-        <h3 class="font-bold text-sm">☁️ Cloud Sync & Config Health Check</h3>
-        <button onclick="closeModal('cloudModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="p-4 overflow-y-auto space-y-3 text-xs">
-        <!-- CONFIG HEALTH CHECKER -->
-        <div id="cloudHealthBox" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border space-y-1 text-[10.5px]"></div>
-
-        <div class="bg-amber-500/10 p-2.5 rounded-xl border border-amber-400/30 space-y-2">
-          <div class="font-bold text-amber-700 dark:text-amber-300">🔥 1. Firebase (Auth + Realtime DB)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            <input id="cfgFbApiKey" placeholder="apiKey" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgFbAuthDomain" placeholder="authDomain" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgFbDbUrl" placeholder="databaseURL (https://...-rtdb...firebasedatabase.app)" class="sm:col-span-2 px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgFbProjectId" placeholder="projectId" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgFbAppId" placeholder="appId" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-          </div>
-        </div>
-
-        <div class="bg-sky-500/10 p-2.5 rounded-xl border border-sky-400/30 space-y-2">
-          <div class="font-bold text-sky-700 dark:text-sky-300">🖼️ 2. Cloudinary & Optional Remove.bg Key</div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <input id="cfgCloudName" placeholder="Cloud Name" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgUploadPreset" placeholder="Upload Preset" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-            <input id="cfgRemoveBgKey" placeholder="Optional Remove.bg API Key (Free 50/mo)" class="col-span-2 px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-          </div>
-        </div>
-
-        <div class="bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-400/30 space-y-1.5">
-          <div class="font-bold text-emerald-700 dark:text-emerald-300">📊 3. Google Sheets Backup URL</div>
-          <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/XXXX/exec" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
-          <label class="flex items-center justify-between pt-1">
-            <span class="font-semibold">Auto-Sync Firebase & Mirror to Sheets</span>
-            <input type="checkbox" id="cfgAutoSync" checked class="w-4 h-4 accent-emerald-500">
-          </label>
-        </div>
-
-        <div class="flex flex-wrap justify-between gap-1.5 pt-2 border-t">
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="pullFromFirebase(true)" class="bg-amber-600 text-white px-2.5 py-1.5 rounded-lg font-bold">⬇️ Pull</button>
-            <button onclick="pushToCloud(true)" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">⬆️ Push All</button>
-            <button onclick="resetCloudToConfigJs()" class="bg-slate-600 text-white px-2.5 py-1.5 rounded-lg font-bold" title="Clear local override and load config.js">🔄 Use config.js</button>
-          </div>
-          <button onclick="saveCloudSettings()" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg font-bold">Save & Reload</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= OTHER MODALS: TRANSFER, ISSUE, RECYCLE BIN ================= -->
+  <!-- ================= MODAL 9: UPGRADED TRANSFER / BULK SHIFT MODAL ================= -->
   <div id="transferModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-cyan-500/30">
       <div class="bg-cyan-700 text-white px-4 py-3 flex justify-between items-center">
-        <h3 class="font-bold text-sm"><i class="fa-solid fa-truck-fast mr-1.5"></i>Shift Godrej / Transfer Lab</h3>
+        <h3 class="font-bold text-sm"><i class="fa-solid fa-truck-fast mr-1.5"></i>Bulk Shift / Rack Transfer</h3>
         <button onclick="closeModal('transferModal')" class="text-cyan-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div>
-          <label class="font-semibold block mb-1">Items to Shift:</label>
-          <select id="trScope" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg font-semibold">
+          <label class="font-semibold block mb-1">Kin items ko shift karna hai?</label>
+          <select id="trScope" onchange="onTransferScopeChange()" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg font-semibold">
             <option value="CHECKED">Selected Items (<span id="trCheckedCount">0</span>)</option>
+            <option value="FILTERED">Current Filtered Screen Items (<span id="trFilteredCount">0</span>)</option>
+            <option value="BY_GODREJ">Entire Godrej / Table / Rack (Source ➔ Target)</option>
             <option value="ALL_9_10">All Class 9-10 Items</option>
             <option value="ALL_CHEM">All 11-12 Chemistry Items</option>
             <option value="ALL_BIO">All 11-12 Biology Items</option>
           </select>
         </div>
-        <div><label class="font-semibold block mb-1">Target Lab Room</label><select id="trLab" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></select></div>
+
+        <!-- Source Godrej/Table Selector (Shown when BY_GODREJ selected) -->
+        <div id="trSourceRackBox" class="hidden bg-amber-500/10 border border-amber-400/40 p-2.5 rounded-xl space-y-1.5">
+          <label class="font-bold text-amber-700 dark:text-amber-300 block">📤 Source Godrej / Table (Jahan se nikalna hai):</label>
+          <select id="trSourceGodrej" class="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border rounded-lg font-semibold"></select>
+          <select id="trSourceClass" class="w-full px-2.5 py-1 bg-white dark:bg-slate-900 border rounded-lg text-[11px] font-semibold">
+            <option value="ALL">All Classes in this Rack</option>
+            <option value="9-10">Only Class 9-10 in this Rack</option>
+            <option value="11-12">Only Class 11-12 in this Rack</option>
+          </select>
+        </div>
+
+        <div><label class="font-semibold block mb-1">📥 Target Lab Room</label><select id="trLab" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></select></div>
         <div class="grid grid-cols-2 gap-2">
-          <div><label class="font-semibold block mb-1">Target Godrej</label><select id="trGodrej" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></select></div>
+          <div><label class="font-semibold block mb-1">Target Godrej / Table</label><select id="trGodrej" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></select></div>
           <div><label class="font-semibold block mb-1">Target Partition</label><select id="trPartition" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></select></div>
         </div>
         <div>
@@ -1270,26 +1439,117 @@
         </label>
         <div class="flex justify-end gap-2 pt-2 border-t">
           <button onclick="closeModal('transferModal')" class="px-4 py-1.5 rounded-lg border">Cancel</button>
-          <button onclick="executeTransfer()" class="px-4 py-1.5 rounded-lg bg-cyan-600 text-white font-bold">Confirm Shift</button>
+          <button onclick="executeTransfer()" class="px-4 py-1.5 rounded-lg bg-cyan-600 text-white font-bold shadow">Confirm Shift</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="issueModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-amber-500/30">
-      <div class="bg-amber-600 text-white px-4 py-3 flex justify-between items-center">
-        <h3 class="font-bold text-sm">🤝 Issue Equipment</h3>
-        <button onclick="closeModal('issueModal')" class="text-amber-100 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ================= MODAL 10, 11, 12, 13: ROLES, APP LOCK, CLOUD, RECYCLE BIN ================= -->
+  <div id="rolesModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-violet-500/40 flex flex-col max-h-[88dvh] my-auto">
+      <div class="bg-gradient-to-r from-indigo-950 to-violet-950 text-white px-4 py-3 flex justify-between items-center shrink-0">
+        <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-users-gear text-cyan-400"></i> Team & Lab Technician Permissions</h3>
+        <button onclick="closeModal('rolesModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 space-y-3 text-xs">
+        <form onsubmit="createTeamMemberAccount(event)" class="bg-indigo-500/10 border border-indigo-400/30 p-3 rounded-xl space-y-2">
+          <div class="font-bold text-indigo-700 dark:text-cyan-300">➕ Create New Account (Lab Technician / Viewer / Admin)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="newMemName" required placeholder="Full Name" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <select id="newMemRole" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800 font-bold">
+              <option value="technician">🔧 Lab Technician</option>
+              <option value="viewer">👁️ Viewer (Read-Only)</option>
+              <option value="admin">👑 Admin (Full Control)</option>
+            </select>
+            <input type="email" id="newMemEmail" required placeholder="Email ID" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+            <input type="password" id="newMemPass" required minlength="6" placeholder="Password (min 6 chars)" class="px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-800">
+          </div>
+          <button type="submit" id="createMemBtn" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold shadow">Create & Assign Role</button>
+        </form>
+        <div id="rolesListBox" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appLockModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-cyan-500/40">
+      <div class="bg-slate-950 text-white px-4 py-3 flex justify-between items-center">
+        <h3 class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-cyan-400"></i> App Lock & Biometric</h3>
+        <button onclick="closeModal('appLockModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-4 space-y-3 text-xs">
-        <input type="hidden" id="issueItemId">
-        <div id="issueItemLabel" class="font-bold bg-slate-100 dark:bg-slate-800 p-2 rounded-lg"></div>
-        <div><label class="font-semibold block mb-1">Student / Teacher Name *</label><input type="text" id="issueBorrower" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></div>
-        <div><label class="font-semibold block mb-1">Return Date</label><input type="date" id="issueReturnDate" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border rounded-lg"></div>
-        <div class="flex justify-end gap-2 pt-2 border-t">
-          <button onclick="closeModal('issueModal')" class="px-3 py-1.5 rounded-lg border">Cancel</button>
-          <button onclick="confirmIssueItem()" class="px-4 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Issue Now</button>
+        <label class="flex items-center justify-between bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-xl cursor-pointer">
+          <div>
+            <div class="font-bold text-cyan-700 dark:text-cyan-300">Always Lock on App Open</div>
+            <div class="text-[10px] text-slate-500">Har baar open karne par PIN ya Fingerprint maangega</div>
+          </div>
+          <input type="checkbox" id="chkAppLockEnabled" onchange="saveAppLockSettings()" class="w-5 h-5 accent-cyan-500">
+        </label>
+        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl space-y-2 border">
+          <div class="font-bold">Biometric (Fingerprint / Face ID)</div>
+          <p id="bioStatusText" class="text-[10px] text-slate-500">Checking sensor...</p>
+          <button onclick="registerDeviceBiometric()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold shadow">
+            <i class="fa-solid fa-fingerprint mr-1"></i> Register Fingerprint
+          </button>
+        </div>
+        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl space-y-2 border">
+          <div class="font-bold">Change 4-Digit App PIN</div>
+          <div class="flex gap-2">
+            <input type="password" id="newAppPinInput" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" class="flex-1 px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900 font-mono text-center tracking-widest">
+            <button onclick="updateAppPin()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cloudModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-[110] hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-cyan-500/40 flex flex-col max-h-[88dvh]">
+      <div class="bg-slate-950 text-white px-4 py-3 flex justify-between items-center shrink-0">
+        <h3 class="font-bold text-sm">☁️ Cloud Sync & Config Health Check</h3>
+        <button onclick="closeModal('cloudModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs">
+        <div id="cloudHealthBox" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border space-y-1 text-[10.5px]"></div>
+
+        <div class="bg-amber-500/10 p-2.5 rounded-xl border border-amber-400/30 space-y-2">
+          <div class="font-bold text-amber-700 dark:text-amber-300">🔥 1. Firebase (Auth + Realtime DB)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <input id="cfgFbApiKey" placeholder="apiKey" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgFbAuthDomain" placeholder="authDomain" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgFbDbUrl" placeholder="databaseURL" class="sm:col-span-2 px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgFbProjectId" placeholder="projectId" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgFbAppId" placeholder="appId" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+          </div>
+        </div>
+
+        <div class="bg-sky-500/10 p-2.5 rounded-xl border border-sky-400/30 space-y-2">
+          <div class="font-bold text-sky-700 dark:text-sky-300">🖼️ 2. Cloudinary & Optional Remove.bg Key</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="cfgCloudName" placeholder="Cloud Name" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgUploadPreset" placeholder="Upload Preset" class="px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+            <input id="cfgRemoveBgKey" placeholder="Optional Remove.bg API Key" class="col-span-2 px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+          </div>
+        </div>
+
+        <div class="bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-400/30 space-y-1.5">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300">📊 3. Google Sheets URLs</div>
+          <input type="url" id="cfgGasUrl" placeholder="LabTrack Backup /exec URL" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+          <input type="url" id="cfgSmartClassGasUrl" placeholder="Optional: Smart Class Student Reader /exec URL" class="w-full px-2 py-1.5 bg-white dark:bg-slate-800 border rounded font-mono text-[10px]">
+          <label class="flex items-center justify-between pt-1">
+            <span class="font-semibold">Auto-Sync Firebase & Mirror to Sheets</span>
+            <input type="checkbox" id="cfgAutoSync" checked class="w-4 h-4 accent-emerald-500">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-1.5 pt-2 border-t">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="pullFromFirebase(true)" class="bg-amber-600 text-white px-2.5 py-1.5 rounded-lg font-bold">⬇️ Pull</button>
+            <button onclick="pushToCloud(true)" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">⬆️ Push All</button>
+            <button onclick="resetCloudToConfigJs()" class="bg-slate-600 text-white px-2.5 py-1.5 rounded-lg font-bold">🔄 Use config.js</button>
+          </div>
+          <button onclick="saveCloudSettings()" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg font-bold">Save & Reload</button>
         </div>
       </div>
     </div>
@@ -1308,7 +1568,6 @@
     </div>
   </div>
 
-  <!-- Main Application Script -->
   <script src="./app.js"></script>
 </body>
 </html>

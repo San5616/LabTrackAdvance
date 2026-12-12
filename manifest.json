@@ -1,7 +1,7 @@
 {
-  "name": "LabTrack Pro 3D — MBHS Kulharia",
+  "name": "LabTrack Pro v8.0 — MBHS Kulharia",
   "short_name": "LabTrack Pro",
-  "description": "Neon 3D Science Lab Inventory, Live Cloud Sync, Quick Arrange, Smart Photo Studio & Color Print Register",
+  "description": "True 3D Coverflow, Rack Explorer, Smart Autofill, Teacher/Student Issue & Cloud Sync Science Lab Portal",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

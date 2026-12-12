@@ -1,5 +1,5 @@
-// LabTrack Pro Neon 3D — Service Worker v7.0
-const CACHE_NAME = 'labtrack-pro-neon-v7.0';
+// LabTrack Pro v8.0 — Service Worker (Offline PWA + Network-First Fresh Updates)
+const CACHE_NAME = 'labtrack-pro-v8.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -44,7 +44,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first so fresh GitHub Pages updates load immediately, with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {

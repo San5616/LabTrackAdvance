@@ -1,24 +1,18 @@
-# LabTrack Pro 3D (Neon Edition v7.0) — Deploy Guide
+# LabTrack Pro v8.0 — Complete Upgrade & Deployment Guide
 **School:** Mano Baijnath +2 High School, Kulharia (Bhojpur, Bihar)
 
-## What Was Fixed in `config.js`
-1. Removed the invalid `const firebaseConfig =` inside `window.LABTRACK_CONFIG = { ... }` and replaced it with the proper `firebase: { ... }` property.
-2. Added your exact Asia-Southeast1 Realtime Database URL:
-   `https://labtrack-pro-advance-default-rtdb.asia-southeast1.firebasedatabase.app`
-3. Preserved your Cloudinary (`lejmuzv4` / `labtrack_Advance`) and Google Apps Script `/exec` URL.
+## What's New in v8.0
+1. **True 3D Coverflow + Vertical Flip + 180° Tap-to-Flip + Filmstrip Scrubber**
+2. **Rack / Godrej Visual Explorer** (`Table | Cards | 3D | Racks` 4-way switcher)
+3. **BoxTrack Pro Smart Autofill** in Main Search, Add/Edit Item & Quick Arrange (with `11-12 PHY` / `9-10 ISM` badges & `Pick` button)
+4. **Pro Cards Verified Date & Time** + Vibrant Subject Color-Coded Depth (Cyan/Purple/Emerald in both Light & Dark modes)
+5. **Settings Master Lists — Auto-Cascade Rename + Unsaved Confirmation Guard**
+6. **Filtered & Rack-Wise Bulk Transfer** (`Select All Filtered`, `Bulk Shift Filtered`, `Entire Godrej/Table Source -> Target`)
+7. **Smart Teacher/Student Issue + Quantity-Wise Issue + Smart Return (OK vs Damaged) + Pending Dues Print Sheet**
+8. **Shared School Firebase Architecture (`school_shared/students` & `school_shared/teachers`)** + 1-Click Smart Class Google Sheet Sync (`SmartClass_StudentReader.gs`) & CSV/JSON Student Import!
 
-## Quick Deploy Steps (2 Minutes)
-1. Unzip `LabTrackPro_Neon3D_GitHub_Ready-v2.zip`.
-2. Upload all web files (`index.html`, `styles.css`, `app.js`, `config.js`, `data.js`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg`) to your GitHub repo root (`LabTrackAdvance`).
-3. Verify Firebase Realtime Database Rules (`firebase-rules.json`) are published:
-   ```json
-   {
-     "rules": {
-       ".read": "auth != null",
-       ".write": "auth != null"
-     }
-   }
-   ```
-4. Open the GitHub Pages URL on your **first phone** -> Sign in -> Open **Menu (`☰`) -> Cloud Sync -> ⬆️ Push All** once.
-5. Open the exact same GitHub Pages URL on your **second phone** -> You will see the Firebase Login Screen directly (no manual cloud entry needed!) -> Sign in and all 382 items + verified statuses + Cloudinary photos will sync automatically in real time!
-6. Tap **📲 Install** in Chrome/Brave to use it as a full standalone Android app.
+## Quick GitHub Deploy (2 Minutes)
+1. Unzip `LabTrackPro_v8_0_GitHub_Ready.zip`.
+2. Upload `index.html`, `styles.css`, `app.js`, `config.js`, `data.js`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon.svg` to your GitHub repo (`LabTrackAdvance`).
+3. *(Optional for PendingDues tab in LabTrack Google Sheet)*: Update your LabTrack Apps Script with the new `Code.gs` via **Deploy -> Manage deployments -> Edit -> New version**.
+4. *(Optional for 1-Click Student Sync from Smart Class Sheet)*: Paste `SmartClass_StudentReader.gs` into your Smart Class Google Sheet -> Deploy Web App (*Anyone*) -> paste the `/exec` URL into **Menu (`☰`) -> Students & Teachers Sync -> Smart Class Sync**!
